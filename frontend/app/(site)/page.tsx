@@ -212,26 +212,33 @@ export default async function Home() {
               <Link
                 key={p.slug}
                 href={`/food-ingredients/${p.slug}`}
-                className={`group relative flex min-h-[16rem] flex-col justify-between overflow-hidden rounded-3xl p-8 shadow-md transition-transform hover:-translate-y-1 ${
-                  isMiddle ? 'bg-[#1b2819] text-white' : 'bg-cream text-ink border border-line'
+                className={`group relative flex min-h-[16.5rem] flex-col justify-between overflow-hidden rounded-3xl p-8 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
+                  isMiddle ? 'bg-[#1b2819] text-white' : 'border border-line bg-cream text-ink'
                 }`}
               >
                 <img
                   src={`/aushfood/img/home-1/shop-banner-${idx + 1}.jpg`}
                   alt=""
-                  className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-                    isMiddle ? 'opacity-35' : 'opacity-25'
-                  }`}
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background: isMiddle
+                      ? 'linear-gradient(95deg, rgba(22,34,20,0.96) 0%, rgba(22,34,20,0.82) 52%, rgba(22,34,20,0.28) 100%)'
+                      : 'linear-gradient(95deg, rgba(255,252,233,0.97) 0%, rgba(255,252,233,0.88) 48%, rgba(255,252,233,0.18) 100%)',
+                  }}
                 />
                 <div className="relative z-10">
                   <h3 className={`font-serif text-2xl font-bold leading-tight ${isMiddle ? 'text-white' : 'text-ink'}`}>
                     {p.shortName || p.name}
                   </h3>
-                  <p className={`mt-2 text-sm font-semibold ${isMiddle ? 'text-gold' : 'text-green'}`}>
+                  <p className={`mt-2 text-sm font-bold ${isMiddle ? 'text-gold' : 'text-green-deep'}`}>
                     Bulk &amp; R&amp;D Packs
                   </p>
                 </div>
-                <span className={`relative z-10 mt-8 inline-flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider ${isMiddle ? 'text-gold' : 'text-ink group-hover:text-green'}`}>
+                <span className={`relative z-10 mt-8 inline-flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider ${isMiddle ? 'text-gold' : 'text-ink group-hover:text-green-deep'}`}>
                   Explore <Icon name="arrow" size={18} />
                 </span>
               </Link>

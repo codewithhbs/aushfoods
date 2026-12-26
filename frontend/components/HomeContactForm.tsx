@@ -1,7 +1,9 @@
 'use client';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 export function HomeContactForm() {
+  const router = useRouter();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -53,6 +55,7 @@ export function HomeContactForm() {
       setCompany('');
       setProductName('');
       setNotes('');
+      router.push('/thank-you');
     } catch {
       setError('Network error. Please try again or reach us on WhatsApp.');
     } finally {

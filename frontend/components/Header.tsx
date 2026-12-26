@@ -83,11 +83,11 @@ export function Header({ data }: { data: Bootstrap }) {
   return (
     <>
       {/* Aushfood Top Utility Bar */}
-      <div className="bg-cream text-xs font-semibold text-ink sm:text-[13px]">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2.5">
-          <p className="flex items-center gap-2 text-muted">
-            <Icon name="leaf" size={14} className="text-green" />
-            <span>{data.site.footer?.tagline || 'Pure Ingredients. Global Impact.'}</span>
+      <div className="relative z-50 bg-cream text-xs font-semibold text-ink sm:text-[13px]">
+        <div className="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2.5">
+          <p className="flex min-w-0 items-center gap-2 text-muted">
+            <Icon name="leaf" size={14} className="shrink-0 text-green" />
+            <span className="truncate">{data.site.footer?.tagline || 'Pure Ingredients. Global Impact.'}</span>
           </p>
 
           <div className="hidden items-center gap-6 md:flex">
@@ -107,7 +107,7 @@ export function Header({ data }: { data: Bootstrap }) {
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             {socials.slice(0, 4).map((s) => (
               <a
                 key={s.label}
@@ -115,7 +115,7 @@ export function Header({ data }: { data: Bootstrap }) {
                 target="_blank"
                 rel="noopener"
                 aria-label={s.label}
-                className="flex size-7 items-center justify-center rounded-full text-ink transition-colors bg-gold"
+                className="flex size-7 items-center justify-center rounded-full bg-gold text-ink transition-colors hover:bg-green hover:text-white"
               >
                 <SocialSvg label={s.label} />
               </a>
@@ -130,7 +130,7 @@ export function Header({ data }: { data: Bootstrap }) {
           sticky
             ? 'fixed top-0 left-0 bg-[#141d13]/95 py-2.5 shadow-lg backdrop-blur-md'
             : isHome
-              ? 'relative z-40 -mb-[5.25rem] pt-5'
+              ? 'relative bg-[#1b2819] py-3.5 shadow-sm lg:-mb-[5.25rem] lg:bg-transparent lg:py-0 lg:pt-5 lg:shadow-none'
               : 'relative bg-[#1b2819] py-3.5 shadow-sm'
         }`}
       >
