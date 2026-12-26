@@ -27,26 +27,40 @@ export default async function IndustryPage({ params }: Props) {
       </PageHero>
       {(i.keyPitch || i.altTagline) && (
         <section className="wrap pt-10">
-          <div className="grid gap-4 rounded-2xl border border-leaf bg-mint p-6 lg:grid-cols-12">
-            <h2 className="h3 lg:col-span-6">{i.altTagline}</h2>
-            <p className="lg:col-span-5 lg:col-start-8">{i.keyPitch}</p>
+          <div className="grid gap-4 rounded-2xl border border-line bg-cream p-7 lg:grid-cols-12 shadow-sm">
+            <h2 className="font-serif text-2xl font-bold text-ink lg:col-span-6">{i.altTagline}</h2>
+            <p className="text-base leading-relaxed text-muted lg:col-span-5 lg:col-start-8">{i.keyPitch}</p>
           </div>
         </section>
       )}
       <div className="wrap grid items-start gap-6 py-10 pb-20 lg:grid-cols-2">
         {!!i.categories?.length && (
-          <section className="card p-5 sm:p-7">
-            <h2 className="h3 mb-4">{c.categoriesTitle}</h2>
+          <section className="card p-6 sm:p-8">
+            <h2 className="font-serif text-2xl font-bold text-ink mb-4">{c.categoriesTitle}</h2>
             <ul className="border-t border-line">
-              {i.categories.filter((x) => x.pillar).map((x) => <li key={x.slug} className="border-b border-line"><Link href={`/food-ingredients/${x.pillar.slug}/${x.slug}`} className="block py-3 font-semibold text-green hover:underline">{x.name}</Link></li>)}
+              {i.categories.filter((x) => x.pillar).map((x) => (
+                <li key={x.slug} className="border-b border-line">
+                  <Link href={`/food-ingredients/${x.pillar.slug}/${x.slug}`} className="flex items-center justify-between py-3.5 font-bold text-ink hover:text-green">
+                    <span>{x.name}</span>
+                    <span aria-hidden="true" className="text-green">→</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </section>
         )}
         {!!i.products?.length && (
-          <section className="card p-5 sm:p-7">
-            <h2 className="h3 mb-4">{c.productsTitle}</h2>
+          <section className="card p-6 sm:p-8">
+            <h2 className="font-serif text-2xl font-bold text-ink mb-4">{c.productsTitle}</h2>
             <ul className="border-t border-line">
-              {i.products.filter((p) => p.category?.pillar).map((p) => <li key={p.slug} className="border-b border-line"><Link href={productPath(p)} className="block py-3 hover:text-green hover:underline">{p.name}</Link></li>)}
+              {i.products.filter((p) => p.category?.pillar).map((p) => (
+                <li key={p.slug} className="border-b border-line">
+                  <Link href={productPath(p)} className="flex items-center justify-between py-3.5 font-semibold text-ink hover:text-green">
+                    <span>{p.name}</span>
+                    <span aria-hidden="true" className="text-muted">→</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </section>
         )}

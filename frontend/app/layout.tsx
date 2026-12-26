@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from 'next';
-import localFont from 'next/font/local';
+import { Nunito, Signika } from 'next/font/google';
 import './globals.css';
 import { SITE_URL } from '@/lib/seo';
 
-const serif = localFont({
-  src: [{ path: '../fonts/piazzolla-latin-wght-normal.woff2', weight: '100 900' }],
+const serif = Signika({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-serif-face',
   display: 'swap',
-  fallback: ['Georgia', 'serif'],
 });
-const sans = localFont({
-  src: [{ path: '../fonts/hanken-grotesk-latin-wght-normal.woff2', weight: '100 900' }],
+const sans = Nunito({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-sans-face',
   display: 'swap',
-  fallback: ['system-ui', 'sans-serif'],
 });
 
 export const metadata: Metadata = { metadataBase: new URL(SITE_URL) };

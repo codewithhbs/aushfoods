@@ -5,27 +5,28 @@
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
-  --color-ink: #071c1f;
-  --color-muted: #526056;
-  --color-green: #166a1c;
-  --color-green-deep: #104814;
-  --color-teal: #071c1f;
-  --color-teal-soft: #133236;
-  --color-gold: #e0a815;
+  --color-ink: #1f1f1f;
+  --color-muted: #76756d;
+  --color-green: #5b8c51;
+  --color-green-deep: #436b3b;
+  --color-teal: #1f2a1d;
+  --color-teal-soft: #2b3a28;
+  --color-gold: #f4ca4e;
   --color-chili: #b3140f;
-  --color-turmeric: #e89a0c;
-  --color-tint: #f7f5eb;
-  --color-cream: #f7f5eb;
-  --color-mint: #f2f7f0;
-  --color-leaf: #d5e2d0;
-  --color-line: #e2e8e0;
-  --color-field: #7d857b;
+  --color-turmeric: #f4ca4e;
+  --color-tint: #fffce9;
+  --color-cream: #fffce9;
+  --color-mint: #f3f7ee;
+  --color-leaf: #d7e4d1;
+  --color-line: #e6e4d8;
+  --color-field: #8a8980;
   --font-serif: var(--font-serif-face), Georgia, serif;
   --font-sans: var(--font-sans-face), system-ui, sans-serif;
   --breakpoint-nav: 80rem;
 }
 
 @layer base {
+  html { scroll-behavior: smooth; }
   html,
   body { overflow-x: clip; }
   body { background: var(--color-white); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
@@ -33,6 +34,7 @@
   p { text-wrap: pretty; }
   :focus-visible { outline: 3px solid var(--color-green); outline-offset: 2px; }
   table { font-variant-numeric: tabular-nums; }
+  details summary::-webkit-details-marker { display: none; }
 }
 
 @layer components {
@@ -122,7 +124,35 @@
 @keyframes rise { from { opacity: 0; transform: translateY(1.25rem); } }
 .rise { animation: rise 0.7s ease-out both; }
 
+@keyframes aushfood-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes aushfood-kenburns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.06); }
+}
+@keyframes aushfood-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.aushfood-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: aushfood-marquee 28s linear infinite;
+}
+.aushfood-marquee-track:hover {
+  animation-play-state: paused;
+}
+.aushfood-kenburns {
+  animation: aushfood-kenburns 12s ease-out forwards;
+}
+.aushfood-progress {
+  transform-origin: left center;
+  animation: aushfood-progress linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .rise { animation: none; }
+  .rise, .aushfood-marquee-track, .aushfood-kenburns, .aushfood-progress { animation: none; }
   * { transition: none !important; scroll-behavior: auto !important; }
 }

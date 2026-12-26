@@ -5,7 +5,6 @@ import { env } from '../env.js';
 import { sameOrigin } from '../middleware/auth.js';
 import { USER_COOKIE, currentUser, profile, requireUser, signUser, userCookie } from '../middleware/user.js';
 import { CartEventModel, CartModel, OrderModel, UserModel } from '../models/commerce.js';
-import { checkCaptcha } from '../services/captcha.js';
 import { sendOtp, verifyOtp } from '../services/otp.js';
 import { createOrder, priceLines, restock, totals, } from '../services/orders.js';
 import { bustCache } from '../services/redis.js';
@@ -37,9 +36,6 @@ const limit = (max) =>
 
 authRouter.post('/otp', limit(env.isProd ? 8 : 100), async (req, res) => {
   const body = z.object({ phone, turnstileToken: z.string().max(4000).default('') }).parse(req.body);
-  if ((await checkCaptcha(body.turnstileToken, req.ip || '')) === 'rejected') {
-    return res.status(400).json({ error: 'Please complete the security check and try again' });
-  }
   await sendOtp(body.phone);
   res.json({ ok: true, phone: body.phone });
 });

@@ -9,7 +9,7 @@ export function Photo({ image, sizes, priority, className = '', alt }: {
   return (
     <figure className={`flex min-w-0 flex-col ${className}`}>
       <div className="relative min-h-0 flex-1 overflow-hidden bg-tint">
-        <Image src={image.url} alt={image.alt || alt || ''} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={image.url} alt={image.alt || alt || ''} fill sizes={sizes} priority={priority} className="object-cover object-top" />
       </div>
     </figure>
   );

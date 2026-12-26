@@ -8,5 +8,14 @@ export const metadata: Metadata = { title: 'Your account', robots: { index: fals
 
 export default async function Page() {
   const { content: c } = await getPage('shop');
-  return <><PageHero crumbs={[{ name: c.account.title, href: '/account' }]} title={c.account.title} /><div className="wrap pb-24"><Suspense><Account c={c} /></Suspense></div></>;
+  return (
+    <>
+      <PageHero crumbs={[{ name: c.account.title, href: '/account' }]} title={c.account.title} intro="Manage your orders, saved ingredients, and business addresses." />
+      <div className="bg-cream py-10 pb-24">
+        <div className="wrap">
+          <Suspense><Account c={c} /></Suspense>
+        </div>
+      </div>
+    </>
+  );
 }

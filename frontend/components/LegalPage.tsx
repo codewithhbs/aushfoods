@@ -10,13 +10,26 @@ export async function LegalPage({ pageKey, path }: { pageKey: string; path: stri
   return (
     <>
       <PageHero crumbs={[{ name: c.headline, href: path }]} title={c.headline} />
-      <div className="wrap my-8 mb-24 grid grid-cols-1 items-start gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
-        <nav aria-label="Policies" className="card min-w-0 p-2 lg:sticky lg:top-44">
-          <ul className="flex gap-1 overflow-x-auto lg:block">
-            {LINKS.map(([href, label]) => <li key={href} className="shrink-0"><Link href={href} aria-current={href === path ? 'page' : undefined} className="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-mint aria-[current=page]:bg-green aria-[current=page]:text-white">{label}</Link></li>)}
-          </ul>
-        </nav>
-        <article className="card min-w-0 p-5 sm:p-8"><Markdown source={c.body} /></article>
+      <div className="bg-cream py-10 pb-24">
+        <div className="wrap grid grid-cols-1 items-start gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
+          <nav aria-label="Policies" className="card min-w-0 p-3 lg:sticky lg:top-28">
+            <p className="mb-2 px-3 text-xs font-extrabold uppercase tracking-wider text-muted">Legal &amp; Policies</p>
+            <ul className="flex gap-1 overflow-x-auto lg:block">
+              {LINKS.map(([href, label]) => (
+                <li key={href} className="shrink-0">
+                  <Link
+                    href={href}
+                    aria-current={href === path ? 'page' : undefined}
+                    className="block rounded-lg px-3.5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-mint hover:text-green aria-[current=page]:bg-green aria-[current=page]:text-white"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <article className="card min-w-0 p-6 sm:p-10"><Markdown source={c.body} /></article>
+        </div>
       </div>
     </>
   );

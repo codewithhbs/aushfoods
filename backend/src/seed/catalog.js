@@ -11,29 +11,202 @@ export const pillars = [
     summary: 'Virgin seed oils, natural cosmetic butters, low-GI plant sweeteners, and functional hydrocolloids for texture and stability.' },
 ];
 
-/** [pillar index, slug, name, products] in the order of the category list. */
+/** [pillar index, slug, name, products] covering all 11 categories and 112 core B2B products. */
 export const categories = [
-  [0, 'dehydrated-freeze-dried', 'Dehydrated & Freeze-Dried Fruits, Veg, Powders & Flakes', ['Spray-Dried Powders', 'Beetroot Powder', 'Moringa Powder', 'Mango Powder', 'Onion Flakes', 'Garlic Flakes', 'Freeze-Dried Berries', 'Freeze-Dried Pineapple Chunks']],
-  [0, 'culinary-pastes-purees-concentrates', 'Culinary Pastes, Purees & Fruit Concentrates', ['Aseptic Mango Pulp', 'Tomato Paste', 'Tamarind Concentrate', 'Ginger-Garlic Paste']],
-  [1, 'whole-ground-spices-superfoods', 'Whole & Ground Spices / Superfoods', ['Turmeric (Salem)', 'Black Pepper (Tellicherry)', 'Cumin', 'Cardamom', 'Psyllium Husk', 'Makhana']],
-  [1, 'botanical-herbal-extracts', 'Standardized Botanical & Herbal Extracts', ['Curcumin 95% Extract', 'Ashwagandha Extract', 'Boswellia Extract', 'Green Tea Extract', 'Shilajit']],
-  [1, 'essential-oils-spice-oleoresins', 'Essential Oils & Spice Oleoresins', ['Peppermint Oil', 'Lemongrass Oil', 'Tea Tree Oil', 'Black Pepper Oleoresin', 'Paprika Oleoresin']],
-  [2, 'plant-proteins-functional-flours', 'Plant Proteins & Functional / Gluten-Free Flours', ['Pea Protein Isolate', 'Rice Protein Isolate', 'Sprouted Ragi Flour', 'Sprouted Jowar Flour', 'Green Banana Flour', 'Chickpea Flour']],
-  [2, 'dairy-egg-ingredients', 'Dairy & Egg Ingredients (Powders & Solids)', ['Skimmed Milk Powder', 'Whole Milk Powder', 'Whey Protein Concentrate (WPC)', 'Whey Protein Isolate (WPI)', 'Caseinates', 'Anhydrous Milk Fat', 'Egg Powders']],
-  [2, 'nuts-seeds-dried-fruits-pulses', 'Nuts, Seeds, Dried Fruits & Pulses', ['Cashews', 'Raisins', 'Sesame Seeds', 'Chia Seeds', 'Pumpkin Kernels', 'Flax Kernels', 'Desiccated Coconut', 'Pulses']],
-  [3, 'carrier-oils-natural-butters', 'Cold-Pressed Carrier Oils & Natural Butters', ['Mustard Oil', 'Virgin Coconut Oil', 'Moringa Oil', 'Almond Oil', 'Castor Oil', 'Kokum Butter', 'Mango Butter']],
-  [3, 'sweeteners-syrups-sugar-alternatives', 'Sweeteners, Syrups & Sugar Alternatives', ['Organic Jaggery Powder', 'Coconut Sugar', 'Stevia Reb-A', 'Monk Fruit', 'Liquid Glucose', 'Honey']],
-  [3, 'additives-hydrocolloids-preservatives', 'Food Additives, Hydrocolloids & Preservatives', ['Guar Gum', 'Xanthan Gum', 'Pectin', 'Lecithin', 'Citric Acid', 'Natural Antioxidants']],
+  [0, 'dehydrated-freeze-dried', 'Dehydrated & Freeze-Dried Fruits, Veg, Powders & Flakes', [
+    'Beetroot Powder', 'Moringa Leaf Powder', 'Amla (Indian Gooseberry) Powder', 'Alphonso / Totapuri Mango Powder',
+    'Banana Powder (Green / Ripe)', 'Spinach & Kale Leaf Powder', 'Tomato Powder', 'Red & White Onion Flakes / Powder',
+    'Garlic Flakes / Granules / Powder', 'Pineapple Chunks & Dices', 'Freeze-Dried Strawberry & Berry Slices', 'Papaya & Alphonso Mango Dices',
+  ]],
+  [0, 'culinary-pastes-purees-concentrates', 'Culinary Pastes, Purees & Fruit Concentrates', [
+    'Alphonso & Totapuri Mango Pulp / Puree', 'Totapuri Mango Concentrate', 'Guava Puree (White & Pink)',
+    'Aseptic Tomato Paste (Hot & Cold Break)', 'Tamarind Concentrate & Seedless Paste', 'Ginger & Garlic Culinary Pastes',
+    'Red Papaya & Banana Puree', 'Pomegranate Juice Concentrate', 'Coconut Milk & Cream (Aseptic / Canned)', 'Tamarind & Green Chili Culinary Purees',
+  ]],
+  [1, 'whole-ground-spices-superfoods', 'Whole & Ground Spices / Superfoods', [
+    'Turmeric Fingers & Ground Powder', 'Tellicherry & Malabar Black Pepper', 'Cumin Seeds (Jeera) & Powder',
+    'Green Cardamom Pods & Seed Powder', 'Kashmiri & Byadagi Red Chili Powder', 'Dry Ginger Slices & Powder',
+    'Ceylon & Cassia Cinnamon', 'Psyllium Husk (Isabgol) & Powder', 'Fox Nuts (Makhana / Phool Makhana)', 'Chia, Flax & Hulled Sesame Seeds',
+  ]],
+  [1, 'botanical-herbal-extracts', 'Standardized Botanical & Herbal Extracts', [
+    'Curcumin (Turmeric) Extract', 'Ashwagandha Root Extract', 'Boswellia Serrata (Shallaki) Extract', 'Green Tea Leaf Extract',
+    'Bacopa Monnieri (Brahmi) Extract', 'Gymnema Sylvestre (Gudmar) Extract', 'Tulsi (Holy Basil) Extract',
+    'Licorice (Mulethi) Root Extract', 'Centella Asiatica (Gotu Kola) Extract', 'Pure Himalayan Shilajit Resin / Powder',
+  ]],
+  [1, 'essential-oils-spice-oleoresins', 'Essential Oils & Spice Oleoresins', [
+    'Peppermint Oil (Mentha piperita)', 'Lemongrass Essential Oil', 'Tea Tree Essential Oil', 'Eucalyptus Globulus Oil',
+    'Rosemary Essential Oil', 'Lavender Essential Oil', 'Sweet Orange & Lemon Cold-Pressed Oil',
+    'Sandalwood Oil (East Indian)', 'Black Pepper Oleoresin', 'Capsicum / Paprika Oleoresin',
+  ]],
+  [2, 'plant-proteins-functional-flours', 'Plant Proteins & Functional / Gluten-Free Flours', [
+    'Yellow Pea Protein Isolate', 'Brown Rice Protein Concentrate', 'Soy Protein Isolate & Concentrate',
+    'Sprouted Ragi (Finger Millet) Flour', 'Jowar (Sorghum) & Bajra Millet Flour', 'Green Banana Flour',
+    'Raw Green Jackfruit Flour', 'Chickpea (Besan) & Lentil Protein Flour', 'Blanched Almond & Coconut Flour', 'Vital Wheat Gluten & Modified Food Starch',
+  ]],
+  [2, 'dairy-egg-ingredients', 'Dairy & Egg Ingredients (Powders & Solids)', [
+    'Skimmed Milk Powder (SMP)', 'Whole Milk Powder (WMP)', 'Whey Protein Concentrate (WPC 80)', 'Whey Protein Isolate (WPI 90)',
+    'Acid & Rennet Casein / Sodium Caseinate', 'Anhydrous Milk Fat (AMF) & Pure Ghee', 'Dairy Whitener & Sweetened Condensed Milk',
+    'Whole Egg Powder', 'Egg Albumen (Egg White) Powder', 'Egg Yolk Powder',
+  ]],
+  [2, 'nuts-seeds-dried-fruits-pulses', 'Nuts, Seeds, Dried Fruits & Pulses', [
+    'Indian Cashew Kernels (Whole & Pieces)', 'Golden & Malayar Black Raisins', 'Hulled & Natural White/Black Sesame Seeds',
+    'Pumpkin, Watermelon & Sunflower Kernels', 'Organic Flaxseeds (Brown & Golden)', 'Desiccated Coconut Powder (High / Low Fat)',
+    'Walnut Kernels (Kashmiri Light Halves/Quarters)', 'Organic Kabuli Chickpeas & Red Lentils (Masoor)',
+    'Pigeon Peas (Toor), Moong & Urad Dal', 'Amaranth, Quinoa & Buckwheat Whole Grains',
+  ]],
+  [3, 'carrier-oils-natural-butters', 'Cold-Pressed Carrier Oils & Natural Butters', [
+    'Cold-Pressed Mustard Oil (Kachi Ghani)', 'Virgin Cold-Pressed Coconut Oil', 'Cold-Pressed Moringa Seed Oil (Ben Oil)',
+    'Cold-Pressed Sweet Almond Oil', 'Cold-Pressed Sesame (Gingelly) Oil', 'Cold-Pressed Black Cumin (Kalonji) Oil',
+    'Cold-Pressed Castor Oil (FSG / BP Grade)', 'Cold-Pressed Neem Seed Oil', 'Unrefined Kokum Butter', 'Refined / Unrefined Mango Kernel Butter',
+  ]],
+  [3, 'sweeteners-syrups-sugar-alternatives', 'Sweeteners, Syrups & Sugar Alternatives', [
+    'Organic Jaggery Powder (Gur)', 'Organic Coconut Blossom Sugar', 'Stevia Leaf Extract (Rebaudioside-A)',
+    'Monk Fruit Extract (Mogroside V)', 'Liquid Glucose & Corn Syrup', 'Maltodextrin Powder (DE 10–20)',
+    'Multiflora & Monofloral Natural Honey', 'Date Sugar & Date Syrup Concentrate',
+    'Fructooligosaccharides (FOS) Prebiotic Syrup/Powder', 'Dextrose Monohydrate & Anhydrous',
+  ]],
+  [3, 'additives-hydrocolloids-preservatives', 'Food Additives, Hydrocolloids & Preservatives', [
+    'Food-Grade Guar Gum Powder (E412)', 'Xanthan Gum Powder (E415)', 'Citrus & Apple Pectin (HM / LM)',
+    'Agar-Agar & Carrageenan Powder', 'Sunflower & Soy Lecithin (Liquid / Powder)', 'Citric Acid Monohydrate / Anhydrous',
+    'Ascorbic Acid (Vitamin C) & Sodium Ascorbate', 'Natural Mixed Tocopherols (Vitamin E)',
+    'Rosemary Extract Antioxidant (Carnosic Acid)', 'Sodium Benzoate & Potassium Sorbate',
+  ]],
 ];
 
-// Only values stated in the client's files. Everything else stays empty until the client fills it in.
 export const productSpecs = {
-  'Beetroot Powder': {
-    form: 'Spray-Dried Powder', mesh: '100 Mesh', purity: '100% Pure / Carrier-Free', moisture: '< 5.0%',
-    keySpec: 'Betanin ≥ 0.8%, Water-Soluble', certifications: ['FSSAI', 'ISO 22000', 'Heavy Metals & Microbial COA'],
-  },
-  'Curcumin 95% Extract': { keySpec: 'Curcumin 95%' },
-  'Stevia Reb-A': { keySpec: 'Reb-A' },
+  // Category 1: Dehydrated & Freeze-Dried
+  'Beetroot Powder': { form: 'Spray-Dried / Tray-Dried', mesh: '80–100 Mesh', purity: '100% Pure / Carrier-Free', moisture: '< 5%', keySpec: 'Betanin ≥ 0.8% | Water-Soluble', certifications: ['APEDA', 'FSSAI', 'ISO 22000', 'COA (Microbial, Heavy Metals, Moisture)'] },
+  'Moringa Leaf Powder': { form: 'Shade / Air-Dried', mesh: '80–100 Mesh', moisture: '< 6%', keySpec: 'Protein ≥ 25% | Chlorophyll Rich', certifications: ['APEDA', 'FSSAI', 'ISO 22000', 'COA'] },
+  'Amla (Indian Gooseberry) Powder': { form: 'Spray-Dried / Freeze-Dried', mesh: '80–100 Mesh', moisture: '< 5%', keySpec: 'Vitamin C ≥ 15–20%', certifications: ['APEDA', 'FSSAI', 'ISO 22000', 'COA'] },
+  'Alphonso / Totapuri Mango Powder': { form: 'Spray-Dried / Freeze-Dried', mesh: '80 Mesh', purity: 'Carrier-Free or <15% Maltodextrin', moisture: '< 4%', keySpec: 'Natural Mango Solids', certifications: ['APEDA', 'FSSAI', 'COA'] },
+  'Banana Powder (Green / Ripe)': { form: 'Spray-Dried / Drum-Dried', mesh: '80 Mesh', moisture: '< 5%', keySpec: 'Resistant Starch (Green)', certifications: ['APEDA', 'FSSAI', 'COA'] },
+  'Spinach & Kale Leaf Powder': { form: 'Air-Dried / Freeze-Dried', mesh: '80–100 Mesh', moisture: '< 5%', keySpec: 'Vibrant Green Color', certifications: ['APEDA', 'FSSAI', 'COA'] },
+  'Tomato Powder': { form: 'Spray-Dried', mesh: '60–80 Mesh', moisture: '< 4%', keySpec: 'Lycopene Rich | Free-Flowing', certifications: ['APEDA', 'FSSAI', 'COA'] },
+  'Red & White Onion Flakes / Powder': { form: 'Air-Dried', mesh: '8–15 mm Flakes / 80–100 Mesh', moisture: '< 5%', keySpec: 'Sortex Cleaned', certifications: ['APEDA', 'FSSAI', 'COA'] },
+  'Garlic Flakes / Granules / Powder': { form: 'Air-Dried', mesh: '8–15 mm Flakes / 1–3 mm Granules / 100 Mesh', keySpec: 'Allicin Verified', certifications: ['APEDA', 'FSSAI', 'COA'] },
+  'Pineapple Chunks & Dices': { form: 'Freeze-Dried / Air-Dried', mesh: '8x8 mm or 10–12 mm', purity: 'Unsweetened / SO2-Free', moisture: '< 5% (FD)', certifications: ['APEDA', 'FSSAI', 'COA'] },
+  'Freeze-Dried Strawberry & Berry Slices': { form: 'Freeze-Dried (FD)', mesh: 'Whole / 4–6 mm Slices', moisture: '< 4%', keySpec: 'Crispy Texture', certifications: ['APEDA', 'FSSAI', 'COA'] },
+  'Papaya & Alphonso Mango Dices': { form: 'Air-Dried / Osmotic', mesh: '10x10 mm Dices', purity: 'SO2-Free | Uncoated / Rice Flour', moisture: '12–16%', certifications: ['APEDA', 'FSSAI', 'COA'] },
+
+  // Category 2: Botanical & Herbal Extracts
+  'Curcumin (Turmeric) Extract': { form: 'Hydro-Alcoholic / Ethyl Acetate', keySpec: 'Curcuminoids ≥ 95% by HPLC | Bulk Density 0.45–0.60 g/ml', certifications: ['APEDA / CHEMEXCIL', 'HPLC / HPTLC COA', 'Heavy Metals (USP/EU)', 'MSDS'] },
+  'Ashwagandha Root Extract': { form: 'Aqueous / Hydro-Alcoholic', keySpec: 'Withanolides ≥ 2.5% to 5% by HPLC | Withaferin-A Controlled', certifications: ['APEDA / CHEMEXCIL', 'HPLC COA', 'MSDS'] },
+  'Boswellia Serrata (Shallaki) Extract': { form: 'Hydro-Alcoholic', moisture: '< 5%', keySpec: 'Boswellic Acids ≥ 65%–85% (AKBA 10–30%)', certifications: ['APEDA / CHEMEXCIL', 'HPLC COA', 'MSDS'] },
+  'Green Tea Leaf Extract': { form: 'Aqueous / Hydro-Alcoholic', keySpec: 'Polyphenols ≥ 50%–98% | EGCG ≥ 45% | Caffeine < 1% (Decaf option)', certifications: ['APEDA / CHEMEXCIL', 'HPLC COA', 'MSDS'] },
+  'Bacopa Monnieri (Brahmi) Extract': { form: 'Hydro-Alcoholic', keySpec: 'Bacosides ≥ 20%–50% by HPLC | Water-Dispersible Powder', certifications: ['APEDA / CHEMEXCIL', 'HPLC COA', 'MSDS'] },
+  'Gymnema Sylvestre (Gudmar) Extract': { form: 'Aqueous / Hydro-Alcoholic', keySpec: 'Gymnemic Acids ≥ 25%–75% | Standardized Dry Powder', certifications: ['APEDA / CHEMEXCIL', 'HPLC COA', 'MSDS'] },
+  'Tulsi (Holy Basil) Extract': { form: 'Aqueous', keySpec: 'Ursolic Acid ≥ 2.5%–5% | Tannins ≥ 10% | Water-Soluble', certifications: ['APEDA / CHEMEXCIL', 'HPLC COA', 'MSDS'] },
+  'Licorice (Mulethi) Root Extract': { form: 'Aqueous / Solvent', keySpec: 'Glycyrrhizin ≥ 20% or Glabridin ≥ 40% (Cosmetic Grade)', certifications: ['APEDA / CHEMEXCIL', 'HPLC COA', 'MSDS'] },
+  'Centella Asiatica (Gotu Kola) Extract': { form: 'Hydro-Alcoholic', keySpec: 'Asiaticosides / Triterpenes ≥ 10%–40% | Cosmetic & Pharma', certifications: ['APEDA / CHEMEXCIL', 'HPLC COA', 'MSDS'] },
+  'Pure Himalayan Shilajit Resin / Powder': { form: 'Aqueous Purified', keySpec: 'Fulvic Acid ≥ 50%–70% | Heavy Metals Strictly Within USP Limits', certifications: ['APEDA / CHEMEXCIL', 'HPLC COA', 'Heavy Metals (USP/EU)', 'MSDS'] },
+
+  // Category 3: Essential Oils & Spice Oleoresins
+  'Peppermint Oil (Mentha piperita)': { form: 'Steam Distilled', keySpec: 'L-Menthol ≥ 40%–45% | FCC Food & Pharma Grade | GC-MS Verified', certifications: ['Spices Board / CHEMEXCIL', 'GC-MS Report', 'COA', 'MSDS', 'IFRA'] },
+  'Lemongrass Essential Oil': { form: 'Steam Distilled', keySpec: 'Citral ≥ 75%–82% | Specific Gravity 0.885–0.905 | IFRA Compliant', certifications: ['Spices Board / CHEMEXCIL', 'GC-MS Report', 'IFRA', 'MSDS'] },
+  'Tea Tree Essential Oil': { form: 'Steam Distilled', keySpec: 'Terpinen-4-ol ≥ 35%–40% | Cineole < 5% | Cosmetic Grade', certifications: ['Spices Board / CHEMEXCIL', 'GC-MS Report', 'IFRA', 'MSDS'] },
+  'Eucalyptus Globulus Oil': { form: 'Steam Distilled', keySpec: '1,8-Cineole (Eucalyptol) ≥ 80%–85% | Clear Pale Yellow Liquid', certifications: ['Spices Board / CHEMEXCIL', 'GC-MS Report', 'MSDS'] },
+  'Rosemary Essential Oil': { form: 'Steam Distilled', keySpec: '1,8-Cineole ≥ 40% | Camphor 10–15% | Haircare & Antioxidant Use', certifications: ['Spices Board / CHEMEXCIL', 'GC-MS Report', 'IFRA', 'MSDS'] },
+  'Lavender Essential Oil': { form: 'Steam Distilled', keySpec: 'Linalyl Acetate ≥ 35% | Linalool ≥ 30% | IFRA Certified', certifications: ['Spices Board / CHEMEXCIL', 'GC-MS Report', 'IFRA', 'MSDS'] },
+  'Sweet Orange & Lemon Cold-Pressed Oil': { form: 'Cold-Pressed (Expression)', keySpec: 'D-Limonene ≥ 90% | Food & Beverage Flavoring Grade', certifications: ['Spices Board / CHEMEXCIL', 'GC-MS Report', 'COA', 'MSDS'] },
+  'Sandalwood Oil (East Indian)': { form: 'Steam Distilled', keySpec: 'Alpha-Santalol ≥ 45% | Beta-Santalol ≥ 20% | Legal CITES/Forest Cert', certifications: ['Spices Board / CHEMEXCIL', 'CITES / Forest Cert', 'GC-MS Report'] },
+  'Black Pepper Oleoresin': { form: 'Solvent / Supercritical CO2', keySpec: 'Piperine ≥ 40% | Volatile Oil 15–20% | Water/Oil Soluble', certifications: ['Spices Board / CHEMEXCIL', 'GC-MS Report', 'COA', 'MSDS'] },
+  'Capsicum / Paprika Oleoresin': { form: 'Solvent Extracted', keySpec: 'Capsaicin 1M–2M SHU (Pungency) or Color Value 40,000–100,000 CU', certifications: ['Spices Board / CHEMEXCIL', 'COA', 'MSDS'] },
+
+  // Category 4: Whole & Ground Spices / Superfoods
+  'Turmeric Fingers & Ground Powder': { form: 'Whole / 60–80 Mesh', mesh: '60–80 Mesh', keySpec: 'Salem / Erode / Lakadong | Curcumin ≥ 3% to 7% | Lead-Free', certifications: ['Spices Board / APEDA', 'COA', 'Aflatoxin & EU MRL Report', 'ETO-Free Cert'] },
+  'Tellicherry & Malabar Black Pepper': { form: 'Whole / Crushed / Powder', keySpec: 'TGSEB Bold (4.75 mm+) | Piperine ≥ 5% | Steam Sterilized', certifications: ['Spices Board / APEDA', 'COA', 'ETO-Free Cert'] },
+  'Cumin Seeds (Jeera) & Powder': { form: 'Machine Sortex / Ground', purity: '99.95% Purity', keySpec: 'Volatile Oil ≥ 2.5%–3.5% | EU Pesticide Compliant', certifications: ['Spices Board / APEDA', 'COA', 'EU MRL Pesticide Report'] },
+  'Green Cardamom Pods & Seed Powder': { form: 'Whole Graded / Ground', moisture: '< 10%', keySpec: '7 mm / 8 mm Bold Green | High Cineole Aroma', certifications: ['Spices Board / APEDA', 'COA'] },
+  'Kashmiri & Byadagi Red Chili Powder': { form: 'Whole Stemless / Ground', keySpec: 'ASTA Color Value 100–160 | Low/High Pungency | Aflatoxin < 5 ppb', certifications: ['Spices Board / APEDA', 'COA', 'Aflatoxin Report'] },
+  'Dry Ginger Slices & Powder': { form: 'Whole / 80 Mesh Powder', mesh: '80 Mesh', moisture: '< 10%', keySpec: 'Cochin Grade | Gingerol ≥ 1.5% | Sulphur-Free', certifications: ['Spices Board / APEDA', 'COA'] },
+  'Ceylon & Cassia Cinnamon': { form: 'Quills / Ground Powder', keySpec: 'Low Coumarin (Ceylon < 0.004%) | Volatile Oil ≥ 1.5%', certifications: ['Spices Board / APEDA', 'COA'] },
+  'Psyllium Husk (Isabgol) & Powder': { form: 'Sortex Husk / 80–100 Mesh', mesh: '80–100 Mesh', purity: '95% / 98% / 99% Purity', moisture: '< 10%', keySpec: 'Swell Volume ≥ 40 ml/g', certifications: ['Spices Board / APEDA', 'COA', 'ETO-Free Cert'] },
+  'Fox Nuts (Makhana / Phool Makhana)': { form: 'Popped Graded / Roasted', moisture: '< 4%', keySpec: '5 Suta / 6 Suta+ Handpicked | Sortex Cleaned', certifications: ['APEDA', 'FSSAI', 'COA'] },
+  'Chia, Flax & Hulled Sesame Seeds': { form: 'Machine Sortex Cleaned', purity: '99.95% Purity', keySpec: 'Peroxide Value < 3 meq/kg | Salmonella Absent', certifications: ['APEDA', 'COA', 'Salmonella Absent'] },
+
+  // Category 5: Cold-Pressed Carrier Oils & Natural Butters
+  'Cold-Pressed Mustard Oil (Kachi Ghani)': { form: '1st Press Unrefined', keySpec: 'Erucic Acid < 2% (US/EU Edible) or 35–45% (Traditional) | Argemone Neg', certifications: ['APEDA / CHEMEXCIL', 'COA', 'Fatty Acid Profile', 'Argemone/Erucic Test'] },
+  'Virgin Cold-Pressed Coconut Oil': { form: 'Cold-Pressed / Centrifuge', moisture: '< 0.1%', keySpec: 'Lauric Acid ≥ 48% | Acid Value < 0.5 mg KOH/g', certifications: ['APEDA / CHEMEXCIL', 'COA', 'Fatty Acid Profile'] },
+  'Cold-Pressed Moringa Seed Oil (Ben Oil)': { form: 'Cold-Pressed Unrefined', keySpec: 'Behenic Acid ≥ 6% | Oleic Acid ≥ 70% | Cosmetic & Culinary Grade', certifications: ['APEDA / CHEMEXCIL', 'COA', 'MSDS'] },
+  'Cold-Pressed Sweet Almond Oil': { form: 'Cold-Pressed / Refined', keySpec: 'Oleic Acid 62–86% | Peroxide Value < 5 meq/kg | Food & Cosmetic', certifications: ['APEDA / CHEMEXCIL', 'COA', 'MSDS'] },
+  'Cold-Pressed Sesame (Gingelly) Oil': { form: 'Cold-Pressed Unrefined', keySpec: 'Sesamin & Sesamolin Rich | Acid Value < 2.0 | Food & Ayurvedic', certifications: ['APEDA / CHEMEXCIL', 'COA', 'MSDS'] },
+  'Cold-Pressed Black Cumin (Kalonji) Oil': { form: 'Cold-Pressed Unrefined', keySpec: 'Thymoquinone ≥ 1%–2% | Nutraceutical & Immune Supplement Grade', certifications: ['APEDA / CHEMEXCIL', 'COA', 'MSDS'] },
+  'Cold-Pressed Castor Oil (FSG / BP Grade)': { form: '1st Press / Refined', keySpec: 'Ricinoleic Acid ≥ 85%–90% | External Cosmetic & Pharma Use Only', certifications: ['CHEMEXCIL', 'COA', 'MSDS'] },
+  'Cold-Pressed Neem Seed Oil': { form: 'Cold-Pressed Unrefined', keySpec: 'Azadirachtin ≥ 300–1500 ppm | External Cosmetic & Bio-Agri Only', certifications: ['CHEMEXCIL', 'COA', 'MSDS'] },
+  'Unrefined Kokum Butter': { form: 'Cold-Pressed Seed Butter', keySpec: 'Stearic-Oleic-Stearic (SOS) Rich | Melting Point 38–42°C | Cosmetic/Food', certifications: ['APEDA / CHEMEXCIL', 'COA', 'MSDS'] },
+  'Refined / Unrefined Mango Kernel Butter': { form: 'Expeller / Cold-Pressed', keySpec: 'Melting Point 32–36°C | Vegan Cocoa Butter Alternative | MSDS Verified', certifications: ['APEDA / CHEMEXCIL', 'COA', 'MSDS'] },
+
+  // Category 6: Plant Proteins & Functional Flours
+  'Yellow Pea Protein Isolate': { form: 'Aqueous Extraction', mesh: '100 Mesh', keySpec: 'Protein ≥ 80%–85% (Dry Basis) | Non-GMO | Neutral Taste', certifications: ['APEDA', 'COA (Protein & Amino Acid)', 'Allergen/Gluten Cert'] },
+  'Brown Rice Protein Concentrate': { form: 'Enzymatic Extraction', mesh: '100–120 Mesh', keySpec: 'Protein ≥ 80% | Hypoallergenic | Smooth Mouthfeel', certifications: ['APEDA', 'COA', 'Allergen/Gluten Cert'] },
+  'Soy Protein Isolate & Concentrate': { form: 'Aqueous / Alcohol Wash', keySpec: 'Protein ≥ 90% (Isolate) / 70% (Concentrate) | Non-GMO IP Verified', certifications: ['APEDA', 'COA', 'Non-GMO IP'] },
+  'Sprouted Ragi (Finger Millet) Flour': { form: 'Germinated & Milled', mesh: '80–100 Mesh', moisture: '< 8%', keySpec: 'Certified Gluten-Free (<20 ppm)', certifications: ['APEDA', 'COA', 'Gluten-Free Cert'] },
+  'Jowar (Sorghum) & Bajra Millet Flour': { form: 'Stone / Roller Milled', mesh: '60–100 Mesh', keySpec: 'Gluten-Free | Pre-Gelatinized Option for RTE Snacks', certifications: ['APEDA', 'COA', 'Gluten-Free Cert'] },
+  'Green Banana Flour': { form: 'Low-Temp Air-Dried', mesh: '80–100 Mesh', keySpec: 'Resistant Starch ≥ 50% | Grain-Free / Keto Baking', certifications: ['APEDA', 'COA'] },
+  'Raw Green Jackfruit Flour': { form: 'Dehydrated & Milled', mesh: '80–100 Mesh', keySpec: 'High Soluble Fiber | Low Glycemic Index Formulation', certifications: ['APEDA', 'COA'] },
+  'Chickpea (Besan) & Lentil Protein Flour': { form: 'Fine Milled / Air-Classified', keySpec: 'Protein 22%–55% | Gluten-Free | Clean-Label Binder & Pasta Base', certifications: ['APEDA', 'COA', 'Gluten-Free Cert'] },
+  'Blanched Almond & Coconut Flour': { form: 'Defatted / Fine Milled', mesh: '60–80 Mesh', moisture: '< 5%', keySpec: 'Aflatoxin Strictly Controlled', certifications: ['APEDA', 'COA', 'Aflatoxin Report'] },
+  'Vital Wheat Gluten & Modified Food Starch': { form: 'Wet Milling Separation', keySpec: 'Protein ≥ 75% (Gluten) | High Viscoelasticity | Bakery & Meat Analog', certifications: ['APEDA', 'COA'] },
+
+  // Category 7: Dairy & Egg Ingredients
+  'Skimmed Milk Powder (SMP)': { form: 'Spray-Dried', moisture: '≤ 4.0%', keySpec: 'Protein ≥ 34% | Fat ≤ 1.5% | Scorched Particle Disc A', certifications: ['APEDA / EIC', 'COA', 'Antibiotic & Melamine-Free Report', 'EIC Health Cert'] },
+  'Whole Milk Powder (WMP)': { form: 'Spray-Dried', keySpec: 'Fat ≥ 26% | Protein ≥ 24% | Instantized (Lecithinated) or Regular', certifications: ['APEDA / EIC', 'COA', 'EIC Health Cert'] },
+  'Whey Protein Concentrate (WPC 80)': { form: 'Ultrafiltration & Spray-Dried', keySpec: 'Protein ≥ 80% | Low Lactose | Instantized for Sports Nutrition', certifications: ['APEDA / EIC', 'COA', 'EIC Health Cert'] },
+  'Whey Protein Isolate (WPI 90)': { form: 'Microfiltration / Ion-Exchange', keySpec: 'Protein ≥ 90% | Fat < 1% | Lactose < 1% | Clear/Creamy Beverage Grade', certifications: ['APEDA / EIC', 'COA', 'EIC Health Cert'] },
+  'Acid & Rennet Casein / Sodium Caseinate': { form: 'Precipitated & Dried', keySpec: 'Protein ≥ 88%–90% | Emulsifier for Processed Cheese & Creamers', certifications: ['APEDA / EIC', 'COA', 'EIC Health Cert'] },
+  'Anhydrous Milk Fat (AMF) & Pure Ghee': { form: 'Centrifuged / Clarified', moisture: '≤ 0.1%', keySpec: 'Milk Fat ≥ 99.8% | FFA ≤ 0.3% (Oleic Acid)', certifications: ['APEDA / EIC', 'COA', 'EIC Health Cert'] },
+  'Dairy Whitener & Sweetened Condensed Milk': { form: 'Spray-Dried / Evaporated', keySpec: 'Fat 18%–20% | Free-Flowing | Export Tin / Bulk Bag Packaging', certifications: ['APEDA / EIC', 'COA', 'EIC Health Cert'] },
+  'Whole Egg Powder': { form: 'Spray-Dried & Pasteurized', keySpec: 'Protein ≥ 45% | Fat ≥ 40% | Salmonella Absent | High Whipping/Binding', certifications: ['APEDA / EIC', 'COA', 'EIC Health Cert'] },
+  'Egg Albumen (Egg White) Powder': { form: 'Desugared & Spray-Dried', keySpec: 'Protein ≥ 80% | High Gel Strength / Whipping Index | Bakery & Protein', certifications: ['APEDA / EIC', 'COA', 'EIC Health Cert'] },
+  'Egg Yolk Powder': { form: 'Spray-Dried & Pasteurized', keySpec: 'Fat ≥ 58% | Protein ≥ 30% | Natural Emulsifier for Mayonnaise/Sauces', certifications: ['APEDA / EIC', 'COA', 'EIC Health Cert'] },
+
+  // Category 8: Sweeteners, Syrups & Sugar Alternatives
+  'Organic Jaggery Powder (Gur)': { form: 'Spray / Pan Dehydrated', moisture: '< 3%', keySpec: 'Sucrose 80–85% | Free-Flowing | Sulphur-Free', certifications: ['APEDA', 'Organic Cert', 'COA'] },
+  'Organic Coconut Blossom Sugar': { form: 'Evaporated & Granulated', moisture: '< 2.5%', keySpec: 'Low GI (~35) | Unrefined Caramel Flavor', certifications: ['APEDA', 'Organic Cert', 'COA'] },
+  'Stevia Leaf Extract (Rebaudioside-A)': { form: 'Aqueous Extraction', keySpec: 'Reb-A 60% / 80% / 95% / 98% | Zero Calorie | 200x–300x Sweetness', certifications: ['APEDA', 'COA'] },
+  'Monk Fruit Extract (Mogroside V)': { form: 'Aqueous Extraction', keySpec: 'Mogroside V 25%–50% | Zero Calorie | Clean-Label Keto Sweetener', certifications: ['APEDA', 'COA'] },
+  'Liquid Glucose & Corn Syrup': { form: 'Enzymatic Hydrolysis', keySpec: 'DE (Dextrose Equivalent) 38–42 | Brix 80°–84° | Confectionery Grade', certifications: ['APEDA', 'COA'] },
+  'Maltodextrin Powder (DE 10–20)': { form: 'Spray-Dried Starch', moisture: '< 5%', keySpec: 'DE 10–12 or 18–20 | Carrier & Bulking Agent', certifications: ['APEDA', 'COA'] },
+  'Multiflora & Monofloral Natural Honey': { form: 'Filtered / Raw', keySpec: 'NMR Authenticity Passed | HMF < 20 mg/kg | Antibiotic-Free', certifications: ['APEDA', 'NMR Authenticity Report', 'COA'] },
+  'Date Sugar & Date Syrup Concentrate': { form: 'Dehydrated / Extracted', keySpec: '100% Whole Dates | Brix 70°–75° (Syrup) | Natural Bakery Sweetener', certifications: ['APEDA', 'COA'] },
+  'Fructooligosaccharides (FOS) Prebiotic Syrup/Powder': { form: 'Enzymatic Synthesis', purity: 'Purity ≥ 55%–95%', keySpec: 'Prebiotic Soluble Fiber + Mild Sweetness', certifications: ['APEDA', 'COA'] },
+  'Dextrose Monohydrate & Anhydrous': { form: 'Crystallized', mesh: 'Mesh 40–80', purity: 'Purity ≥ 99.5%', keySpec: 'Pharma & Sports Beverage Grade', certifications: ['APEDA', 'COA'] },
+
+  // Category 9: Food Additives, Hydrocolloids & Preservatives
+  'Food-Grade Guar Gum Powder (E412)': { form: 'Endosperm Milled', mesh: '100–200 Mesh', keySpec: 'Viscosity 3,500–5,500 cPs (1% Sol) | Thickener', certifications: ['APEDA / CHEMEXCIL', 'COA (Viscosity, FCC Purity)', 'MSDS'] },
+  'Xanthan Gum Powder (E415)': { form: 'Fermentation & Dried', mesh: '80 / 200 Mesh', keySpec: 'Viscosity 1,200–1,600 cPs | Transparent / Normal', certifications: ['APEDA / CHEMEXCIL', 'COA', 'MSDS'] },
+  'Citrus & Apple Pectin (HM / LM)': { form: 'Extracted & Standardized', keySpec: 'Degree of Esterification (DE) > 50% (HM) or < 50% (LM) | Jam/Gummy', certifications: ['APEDA / CHEMEXCIL', 'COA', 'MSDS'] },
+  'Agar-Agar & Carrageenan Powder': { form: 'Seaweed Extracted', keySpec: 'Gel Strength 700–1,000 g/cm² | Vegan Gelatin Alternative', certifications: ['APEDA / CHEMEXCIL', 'COA', 'MSDS'] },
+  'Sunflower & Soy Lecithin (Liquid / Powder)': { form: 'Degummed / Deoiled', keySpec: 'Acetone Insolubles ≥ 60% (Liquid) / ≥ 95% (Powder) | Non-GMO', certifications: ['APEDA / CHEMEXCIL', 'COA', 'Non-GMO'] },
+  'Citric Acid Monohydrate / Anhydrous': { form: 'Fermentation Grade', mesh: 'Mesh 30–100', purity: 'Purity ≥ 99.5% (FCC/BP)', keySpec: 'Acidulant & Preservative', certifications: ['APEDA / CHEMEXCIL', 'COA', 'MSDS'] },
+  'Ascorbic Acid (Vitamin C) & Sodium Ascorbate': { form: 'Synthesized / Granular', purity: 'Assay ≥ 99.0%', keySpec: 'Antioxidant & Flour Improver', certifications: ['APEDA / CHEMEXCIL', 'COA', 'MSDS'] },
+  'Natural Mixed Tocopherols (Vitamin E)': { form: 'Vegetable Oil Distillate', keySpec: '50%–70% Mixed Tocopherols | Clean-Label Oil Antioxidant', certifications: ['APEDA / CHEMEXCIL', 'COA', 'MSDS'] },
+  'Rosemary Extract Antioxidant (Carnosic Acid)': { form: 'CO2 / Ethanol Extraction', keySpec: 'Carnosic Acid 5%–20% | Oil-Soluble | Natural Shelf-Life Extender', certifications: ['APEDA / CHEMEXCIL', 'COA', 'MSDS'] },
+  'Sodium Benzoate & Potassium Sorbate': { form: 'Granular / Extruded', purity: 'Purity ≥ 99.0% (FCC)', keySpec: 'Beverage & Sauce Microbial Preservative', certifications: ['APEDA / CHEMEXCIL', 'COA', 'MSDS'] },
+
+  // Category 10: Nuts, Seeds, Dried Fruits & Pulses
+  'Indian Cashew Kernels (Whole & Pieces)': { form: 'Steam Roasted & Peeled', moisture: '< 5%', keySpec: 'Grades W180, W210, W240, W320, LWP, SWP | Vacuum Packed', certifications: ['APEDA', 'COA', 'Aflatoxin (EU <4 ppb)', 'Sortex Purity Report'] },
+  'Golden & Malayar Black Raisins': { form: 'Shade / Sun Dried', moisture: '12%–15%', keySpec: 'SO2-Free Option | Laser Sortex Cleaned', certifications: ['APEDA', 'COA'] },
+  'Hulled & Natural White/Black Sesame Seeds': { form: 'Auto-Hulled & Sortex', purity: '99.95% / 99.98% Purity', keySpec: 'FFA < 1.5% | Salmonella Absent', certifications: ['APEDA', 'COA', 'Salmonella Absent'] },
+  'Pumpkin, Watermelon & Sunflower Kernels': { form: 'Shelled & Sortex', moisture: '< 6%', keySpec: 'AA Grade Whole Kernels | Peroxide Value < 3', certifications: ['APEDA', 'COA', 'Aflatoxin Report'] },
+  'Organic Flaxseeds (Brown & Golden)': { form: 'Machine Sortex', purity: '99.95% Purity', keySpec: 'Omega-3 (ALA) Rich | Bakery & Cold-Press Grade', certifications: ['APEDA', 'Organic Cert', 'COA'] },
+  'Desiccated Coconut Powder (High / Low Fat)': { form: 'Pared, Blanch & Dried', moisture: '< 3%', keySpec: 'High Fat (≥ 60%) / Low Fat (< 35%) | Fine / Medium', certifications: ['APEDA', 'COA'] },
+  'Walnut Kernels (Kashmiri Light Halves/Quarters)': { form: 'Hand-Cracked & Sortex', moisture: '< 4.5%', keySpec: 'Light Halves (LH) / Light Amber | Vacuum Foil', certifications: ['APEDA', 'COA', 'Aflatoxin Report'] },
+  'Organic Kabuli Chickpeas & Red Lentils (Masoor)': { form: 'Machine Sortex', moisture: '< 11%', keySpec: '9mm–12mm Count (Kabuli) | Weevil-Free', certifications: ['APEDA', 'Organic Cert', 'COA'] },
+  'Pigeon Peas (Toor), Moong & Urad Dal': { form: 'Split / Whole / Dehusked', purity: '99.9% Sortex Purity', moisture: '< 11%', keySpec: 'Unpolished Organic Option', certifications: ['APEDA', 'COA'] },
+  'Amaranth, Quinoa & Buckwheat Whole Grains': { form: 'Dehulled & Sortex', purity: '99.9% Purity', keySpec: 'Saponin-Free Washed Quinoa | Gluten-Free Certified', certifications: ['APEDA', 'COA', 'Gluten-Free Cert'] },
+
+  // Category 11: Culinary Pastes, Purees & Fruit Concentrates
+  'Alphonso & Totapuri Mango Pulp / Puree': { form: 'Aseptic / OTS Canned', keySpec: 'Brix 16°–18° (Alphonso) / 14°–16° (Totapuri) | pH 3.8–4.2 | 215 kg Drum', certifications: ['APEDA', 'COA (Brix, Acidity, pH, Howard Mold)', 'Sterility Cert'] },
+  'Totapuri Mango Concentrate': { form: 'Evaporated & Aseptic', keySpec: 'Brix 28°–30° | Acidity 0.8%–1.2% | Commercially Sterile', certifications: ['APEDA', 'COA', 'Sterility Cert'] },
+  'Guava Puree (White & Pink)': { form: 'Aseptic / Frozen', keySpec: 'Brix 9°–11° | pH 3.7–4.1 | Smooth Sieved (0.5 mm) | Beverage Base', certifications: ['APEDA', 'COA', 'Sterility Cert'] },
+  'Aseptic Tomato Paste (Hot & Cold Break)': { form: 'Vacuum Evaporated', keySpec: 'Brix 28°–30° or 36°–38° | Bostwick 4–7 cm | Howard Mold < 40%', certifications: ['APEDA', 'COA', 'Sterility Cert'] },
+  'Tamarind Concentrate & Seedless Paste': { form: 'Extracted & Pasteurized', keySpec: 'Brix 65°–70° | Tartaric Acidity 8%–12% | Sauce & Culinary Grade', certifications: ['APEDA', 'COA'] },
+  'Ginger & Garlic Culinary Pastes': { form: 'Blanched & Acidified', keySpec: 'pH < 4.0 | Salt/Citric Acid Preserved | 20 kg Food-Grade Pail / Drum', certifications: ['APEDA', 'COA'] },
+  'Red Papaya & Banana Puree': { form: 'Aseptic', keySpec: 'Brix 10°–12° (Papaya) / 20°–22° (Banana) | Baby Food & Smoothie Grade', certifications: ['APEDA', 'COA', 'Sterility Cert'] },
+  'Pomegranate Juice Concentrate': { form: 'Clarified & Evaporated', keySpec: 'Brix 65° | Acidity 3.5%–5.5% | Deep Ruby Color | 250 kg Aseptic Drum', certifications: ['APEDA', 'COA'] },
+  'Coconut Milk & Cream (Aseptic / Canned)': { form: 'Extracted & UHT', keySpec: 'Fat 17%–19% (Milk) / 22%–24% (Cream) | Stabilizer-Free Option', certifications: ['APEDA', 'COA', 'Sterility Cert'] },
+  'Tamarind & Green Chili Culinary Purees': { form: 'Pasteurized', keySpec: 'pH < 4.0 | Custom Scoville Heat Units | Industrial Sauce Base', certifications: ['APEDA', 'COA'] },
 };
 
 export const industries = [

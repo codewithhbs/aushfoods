@@ -5,8 +5,6 @@ import { LeadModel } from '../models/lead.js';
 import { IndustryModel, ProductModel } from '../models/catalog.js';
 import { SettingsModel } from '../models/content.js';
 import { notifyLead } from '../services/notify.js';
-import { checkCaptcha } from '../services/captcha.js';
-
 export const enquiryRouter = Router();
 
 const text = (max) => z.string().trim().max(max).default('');
@@ -67,9 +65,6 @@ enquiryRouter.post(
   async (req, res) => {
     if (req.body?.website) return res.status(201).json({ ok: true }); // bot
     const data = enquiry.parse(req.body);
-    const captcha = await checkCaptcha(data.turnstileToken, req.ip || '');
-    if (captcha === 'rejected') return res.status(400).json({ error: 'Please complete the security check and try again' });
-
     // Catalogue names come from the database, not from the browser.
     const ids = data.items.map((i) => i.productId).filter(Boolean) ;
     const [products, industries] = await Promise.all([

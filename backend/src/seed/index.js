@@ -48,29 +48,39 @@ async function main() {
     console.warn('No admin created. Set ADMIN_EMAIL and ADMIN_PASSWORD (12+ characters) and run the seed again.');
   }
 
-  // The catalogue is seeded once. Later runs never re-create renamed or deleted records.
-  // "Once" means a run that finished: an interrupted run is completed by the next one.
-  const state = mongoose.connection.collection('seedstate');
-  const seeded = (await state.findOne({ key: 'catalog' })) || (await IndustryModel.countDocuments()) >= industries.length;
-  if (!seeded) {
-    const pillarDocs = [];
-    for (const [n, p] of pillars.entries()) pillarDocs.push(await ensure(PillarModel, { slug: p.slug }, { ...p, order: n + 1 }));
+  // Ensure all pillars, categories, and 112 catalog products exist; fill in missing spec fields without overwriting admin edits.
+  const pillarDocs = [];
+  for (const [n, p] of pillars.entries()) pillarDocs.push(await ensure(PillarModel, { slug: p.slug }, { ...p, order: n + 1 }));
 
-    const categoryDocs = [];
-    for (const [n, [pi, slug, name, products]] of categories.entries()) {
-      const category = await ensure(CategoryModel, { slug }, { slug, name, pillar: pillarDocs[pi]._id, order: n + 1 });
-      categoryDocs.push(category);
-      for (const [order, productName] of products.entries()) {
-        const productSlug = slugify(productName);
-        await ensure(ProductModel, { slug: productSlug }, { name: productName, slug: productSlug, category: category._id, order: order + 1, ...productSpecs[productName] });
+  const categoryDocs = [];
+  for (const [n, [pi, slug, name, products]] of categories.entries()) {
+    const category = await ensure(CategoryModel, { slug }, { slug, name, pillar: pillarDocs[pi]._id, order: n + 1 });
+    categoryDocs.push(category);
+    for (const [order, productName] of products.entries()) {
+      const productSlug = slugify(productName);
+      const specs = productSpecs[productName] || {};
+      const existing = await ProductModel.findOne({ slug: productSlug });
+      if (!existing) {
+        await ProductModel.create({ name: productName, slug: productSlug, category: category._id, order: order + 1, ...specs });
+      } else {
+        let dirty = false;
+        for (const k of ['form', 'mesh', 'purity', 'moisture', 'keySpec']) {
+          if (!existing[k] && specs[k]) { existing[k] = specs[k]; dirty = true; }
+        }
+        if ((!existing.certifications || !existing.certifications.length) && specs.certifications?.length) {
+          existing.certifications = specs.certifications;
+          dirty = true;
+        }
+        if (dirty) await existing.save();
       }
-    }
-
-    for (const [n, { cats, ...i }] of industries.entries()) {
-      await ensure(IndustryModel, { slug: i.slug }, { ...i, categories: cats.map((c) => categoryDocs[c]._id), order: n + 1 });
     }
   }
 
+  for (const [n, { cats, ...i }] of industries.entries()) {
+    await ensure(IndustryModel, { slug: i.slug }, { ...i, categories: cats.map((c) => categoryDocs[c]._id), order: n + 1 });
+  }
+
+  const state = mongoose.connection.collection('seedstate');
   await state.updateOne({ key: 'catalog' }, { $set: { key: 'catalog' } }, { upsert: true });
 
   for (const p of pages) {

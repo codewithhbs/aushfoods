@@ -153,14 +153,15 @@ export function ProductCard({ p, t, from, outOfStock }: { p: ShopItem; t: any; f
                           type="button"
                           disabled={!avail}
                           onClick={() => setPackIdx(idx)}
-                          className={`cursor-pointer rounded-xl border px-3.5 py-2 text-left text-xs transition-all disabled:cursor-not-allowed disabled:opacity-45 ${
-                            active
-                              ? 'border-ink bg-ink text-white shadow-sm'
-                              : 'border-line bg-white text-ink hover:border-green'
-                          }`}
+                          style={{
+                            backgroundColor: active ? '#1f1f1f' : '#ffffff',
+                            borderColor: active ? '#1f1f1f' : '#d5d9d2',
+                            color: active ? '#ffffff' : '#1f1f1f',
+                          }}
+                          className="cursor-pointer rounded-xl border px-4 py-2 text-left text-xs transition-all disabled:cursor-not-allowed disabled:opacity-45"
                         >
                           <span className="block font-bold">{pk.label} {active && '✓'}</span>
-                          <span className={`block text-[11px] tabular-nums ${active ? 'text-white/80' : 'text-muted'}`}>{inr(pk.price)}</span>
+                          <span className="block text-[11px] tabular-nums" style={{ color: active ? 'rgba(255,255,255,0.82)' : '#76756d' }}>{inr(pk.price)}</span>
                         </button>
                       );
                     })}
@@ -191,6 +192,7 @@ export function ProductCard({ p, t, from, outOfStock }: { p: ShopItem; t: any; f
                   type="button"
                   disabled={!ready || busy || !inStock}
                   onClick={addToBag}
+                  style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: '#5b8c51', borderColor: '#5b8c51', color: '#ffffff' }}
                   className="btn btn-solid h-11 min-w-[10rem] flex-1"
                 >
                   <Icon name="cart" size={16} />

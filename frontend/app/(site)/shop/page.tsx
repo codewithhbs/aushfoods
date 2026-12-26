@@ -37,15 +37,19 @@ export default async function Shop({ searchParams }: { searchParams: Promise<Rec
 
   return (
     <>
-      <header className="border-b border-teal-soft bg-teal text-white">
-        <div className="wrap py-8 lg:py-11">
-          <nav aria-label="Breadcrumb" className="text-sm text-white/75">
+      <header
+        className="relative isolate overflow-hidden border-b border-teal-soft bg-teal text-white"
+        style={{ backgroundImage: "url('/aushfood/img/inner/breadcroumb-img.jpg')", backgroundSize: 'cover', backgroundPosition: 'center' }}
+      >
+        <div aria-hidden="true" className="absolute inset-0 -z-10" style={{ background: 'linear-gradient(90deg, rgba(20, 31, 18, 0.88) 0%, rgba(20, 31, 18, 0.65) 100%)' }} />
+        <div className="wrap py-12 lg:py-16">
+          <nav aria-label="Breadcrumb" className="text-sm text-white/80">
             <Link href="/" className="hover:text-white hover:underline underline-offset-4">{site.labels?.home || 'Home'}</Link>
             <span className="mx-2 text-white/40">|</span>
-            <span className="font-semibold text-gold">{c.headline}</span>
+            <span className="font-bold text-gold">{c.headline}</span>
           </nav>
-          <h1 className="page-title mt-2 text-white">{current ? current.name : c.headline}</h1>
-          <p className="mt-2 max-w-xl text-white/80">{current?.summary || c.intro}</p>
+          <h1 className="page-title mt-2 font-serif uppercase tracking-tight text-white">{current ? current.name : c.headline}</h1>
+          <p className="mt-2 max-w-xl text-white/85">{current?.summary || c.intro}</p>
         </div>
       </header>
 
