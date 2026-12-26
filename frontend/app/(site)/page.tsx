@@ -17,7 +17,7 @@ export default async function Home() {
     bootstrap(),
     getPage('home'),
     get<{ _id: string; question: string; answer: string }[]>('/faqs'),
-    get<Industry[]>('/industries'),
+    get<Industry[]>('/industries').catch(() => [] as Industry[]),
     getPage('about'),
     getPage('quality'),
     get<Post[]>('/posts').catch(() => [] as Post[]),
@@ -436,7 +436,7 @@ export default async function Home() {
                   href={`/industries/${ind.slug}`}
                   className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-green hover:shadow-xl"
                 >
-                  <div className="relative h-56 overflow-hidden bg-mint">
+                  <div className="relative h-56 overflow-hidden bg-cream">
                     <SafeImg
                       src={ind.image?.url}
                       fallbackSrc={idx % 4 === 2 ? '/images/indian/industry-woman-farmer.jpg' : `/aushfood/img/home-1/project-0${(idx % 4) + 1}.jpg`}
