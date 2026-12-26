@@ -56,22 +56,24 @@ export default async function ProductPage({ params }: Props) {
           </div>
           {images.length > 0 && (
             <div className="mt-8 grid grid-cols-2 gap-3">
-              {images.map((img, n) => <Photo key={img.url} image={img} alt={p.name} priority={n === 0} sizes="(min-width: 1024px) 40vw, 100vw" creditLabel={l.photo} className={n === 0 ? 'col-span-2 h-80' : 'h-40'} />)}
+              {images.map((img, n) => <Photo key={img.url} image={img} alt={p.name} priority={n === 0} sizes="(min-width: 1024px) 40vw, 100vw" creditLabel={l.photo} className={n === 0 ? 'col-span-2 h-56 sm:h-80' : 'h-32 sm:h-40'} />)}
             </div>
           )}
         </div>
         <section className="card overflow-hidden p-5 sm:p-7 lg:col-span-7" aria-labelledby="spec">
           <h2 id="spec" className="h3 mb-4">{l.specification}</h2>
-          <table className="sheet">
-            <tbody>
-              {rows.map(([label, value]) => (
-                <tr key={label}>
-                  <th scope="row" className="w-2/5">{label}</th>
-                  <td>{value || <span className="text-muted">{l.onRequest}</span>}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="sheet">
+              <tbody>
+                {rows.map(([label, value]) => (
+                  <tr key={label}>
+                    <th scope="row" className="w-2/5">{label}</th>
+                    <td className="break-words">{value || <span className="text-muted">{l.onRequest}</span>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       </div>
 

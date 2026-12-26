@@ -7,11 +7,11 @@ import bcrypt from 'bcryptjs';
 import { env } from '../env.js';
 import { AdminUserModel } from '../models/admin.js';
 import { CategoryModel, IndustryModel, PillarModel, ProductModel } from '../models/catalog.js';
-import { FaqModel, PageModel, SettingsModel } from '../models/content.js';
+import { FaqModel, PageModel, PostModel, SettingsModel } from '../models/content.js';
 import { LeadModel } from '../models/lead.js';
 import { CartEventModel, CartModel, OrderModel, PackModel, UserModel } from '../models/commerce.js';
 import { categories, industries, pillars, productSpecs } from './catalog.js';
-import { faqs, pages } from './pages.js';
+import { faqs, pages, posts } from './pages.js';
 
 const slugify = (s) => s.toLowerCase().replace(/%/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -95,6 +95,7 @@ async function main() {
     }
   }
   if (!(await FaqModel.exists({}))) await FaqModel.insertMany(faqs.map((f, n) => ({ ...f, order: n + 1 })));
+  for (const post of posts) await ensure(PostModel, { slug: post.slug }, post);
   await ensure(SettingsModel, { singleton: 'site' }, {
     siteName: 'Aushfoods',
     email: 'exports@aushfoods.com',

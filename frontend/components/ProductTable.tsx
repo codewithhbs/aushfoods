@@ -56,7 +56,7 @@ export function ProductTable({ rows, labels }: { rows: Row[]; labels: any }) {
 
       <p role="status" className="mt-5 text-sm font-semibold text-muted">{count} {labels.products}</p>
 
-      <ul className="mt-4 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
+      <ul className="mt-4 grid grid-cols-1 gap-3.5 min-[420px]:grid-cols-2 sm:gap-5 lg:grid-cols-4">
         {rows.map((r) => (
           <li key={r.slug} hidden={!visible.has(r.slug)}>
             <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#e3e8de] bg-white shadow-xs transition-all hover:-translate-y-1 hover:border-green/50 hover:shadow-lg">
@@ -111,10 +111,44 @@ export function ProductTable({ rows, labels }: { rows: Row[]; labels: any }) {
       </ul>
 
       {pages > 1 && (
-        <nav aria-label="Pagination" className="mt-8 flex items-center gap-3">
-          <button type="button" className="btn btn-outline" disabled={current <= 1} onClick={() => setPage(current - 1)}>Previous</button>
-          <span className="text-sm font-semibold text-muted">{current} / {pages}</span>
-          <button type="button" className="btn btn-outline" disabled={current >= pages} onClick={() => setPage(current + 1)}>Next</button>
+        <nav aria-label="Pagination" className="mt-10 flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            disabled={current <= 1}
+            onClick={() => { setPage(current - 1); document.getElementById('search')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
+            className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white px-4 text-sm font-bold text-ink transition-all hover:border-green hover:bg-mint hover:text-green-deep disabled:cursor-not-allowed disabled:border-line/70 disabled:bg-cream/60 disabled:text-muted/60"
+          >
+            <span aria-hidden="true">←</span>
+            <span>{labels.previous || 'Prev'}</span>
+          </button>
+
+          <div className="flex items-center gap-1.5">
+            {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+              <button
+                key={n}
+                type="button"
+                aria-current={n === current ? 'page' : undefined}
+                onClick={() => { setPage(n); document.getElementById('search')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
+                className={`inline-flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-full border px-3 text-sm font-bold tabular-nums transition-all ${
+                  n === current
+                    ? 'border-green bg-green text-white shadow-sm'
+                    : 'border-line bg-white text-ink hover:border-green hover:bg-mint hover:text-green-deep'
+                }`}
+              >
+                {n}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            disabled={current >= pages}
+            onClick={() => { setPage(current + 1); document.getElementById('search')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
+            className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white px-4 text-sm font-bold text-ink transition-all hover:border-green hover:bg-mint hover:text-green-deep disabled:cursor-not-allowed disabled:border-line/70 disabled:bg-cream/60 disabled:text-muted/60"
+          >
+            <span>{labels.next || 'Next'}</span>
+            <span aria-hidden="true">→</span>
+          </button>
         </nav>
       )}
       {count === 0 && <p className="py-6 text-muted">{labels.noResults}</p>}

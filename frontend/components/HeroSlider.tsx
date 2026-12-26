@@ -5,7 +5,7 @@ import type { Hero } from '@/lib/hero';
 import { Icon } from './Icon';
 import { SafeImg } from './SafeImg';
 
-const BG_FALLBACKS = ['/aushfood/img/home-1/hero-bg.jpg', '/aushfood/img/home-1/hero-bg2.jpg'];
+const BG_FALLBACKS = ['/images/ingredients/hero-ingredients-1.jpg', '/images/ingredients/hero-ingredients-2.jpg'];
 
 export function HeroSlider({ hero, preview = false }: { hero: Hero; preview?: boolean }) {
   const slides = hero.slides.filter((s) => s.show !== 'no');

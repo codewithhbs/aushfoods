@@ -18,7 +18,7 @@ export function PageHero({ crumbs, title, intro, image, creditLabel, children }:
           <h1 className="page-title font-serif uppercase tracking-tight text-white">{title}</h1>
           {intro && <p className="mt-3 max-w-2xl text-lg leading-relaxed text-white/85">{intro}</p>}
           {children && (
-            <div className="mt-6 flex flex-wrap gap-3 [&_.btn-solid]:rounded-full [&_.btn-solid]:border-gold [&_.btn-solid]:bg-gold [&_.btn-solid]:text-ink [&_.btn-solid:hover]:border-white [&_.btn-solid:hover]:bg-white [&_.btn-outline]:rounded-full [&_.btn-outline]:border-white/50 [&_.btn-outline]:bg-black/20 [&_.btn-outline]:text-white [&_.btn-outline:hover]:border-white [&_.btn-outline:hover]:bg-white [&_.btn-outline:hover]:text-ink">
+            <div className="mt-6 flex flex-wrap gap-3 [&_.btn-solid]:rounded-full [&_.btn-solid]:border-gold [&_.btn-solid]:bg-gold [&_.btn-solid]:text-ink [&_.btn-solid:hover]:border-white [&_.btn-solid:hover]:bg-white [&_.btn-outline]:rounded-full [&_.btn-outline]:border-white/50 [&_.btn-outline]:bg-black/20 [&_.btn-outline]:text-black [&_.btn-outline:hover]:border-white [&_.btn-outline:hover]:bg-white [&_.btn-outline:hover]:text-ink">
               {children}
             </div>
           )}

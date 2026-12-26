@@ -24,7 +24,7 @@ export default async function Blog({ searchParams }: { searchParams: Promise<{ p
         {all.length > 0 && (
           <form action="/blog" className="card flex flex-wrap items-end gap-3 p-4">
             <label className="label mb-0 min-w-0 flex-1">{site.labels?.search || 'Search'}<input type="search" name="q" defaultValue={q} className="field mt-1" /></label>
-            <select name="year" defaultValue={year} aria-label="Year" className="field max-w-40">
+            <select name="year" defaultValue={year} aria-label="Year" className="field w-full sm:max-w-40">
               <option value="">All years</option>
               {years.map((y) => <option key={y}>{y}</option>)}
             </select>

@@ -91,7 +91,7 @@ export const pages = [
         { title: 'Dried Chillies & Peppers', href: '/food-ingredients/spices-botanicals-extracts/whole-ground-spices-superfoods', image: photos.p2 },
         { title: 'Seeds & Pulses', href: '/food-ingredients/proteins-flours-nuts-dairy/nuts-seeds-dried-fruits-pulses', image: photos.p3 },
         { title: 'Herbs & Extracts', href: '/food-ingredients/spices-botanicals-extracts/botanical-herbal-extracts', image: photos.p4 },
-        { title: 'Agricultural Products', href: '/food-ingredients', image: photos.who },
+        { title: 'Botanicals & Functional Powders', href: '/food-ingredients', image: photos.hero },
       ],
       features: [
         { title: '100% Natural', text: 'Pure & Chemical Free' }, { title: 'Global Standards', text: 'Quality You Can Trust' },
@@ -253,4 +253,79 @@ export const faqs = [
   { question: 'Which documents come with a shipment?', answer: 'A batch-specific Certificate of Analysis, plus export documentation such as Phytosanitary certificate, Certificate of Origin, MSDS and Halal/Kosher where applicable.' },
   { question: 'How is the product packed?', answer: 'Food-grade HDPE drums, multi-wall kraft bags with aluminum/PE liners, or nitrogen-flushed pouches, with full batch traceability.' },
   { question: 'How do you ship?', answer: 'We quote FOB or CIF for commercial orders, including air cargo. Lab samples travel by DHL or FedEx.' },
+];
+
+export const posts = [
+  {
+    title: 'Understanding Batch COAs, HPLC Assays & NABL Lab Testing',
+    slug: 'understanding-batch-coas-hplc-assays-nabl-testing',
+    excerpt: 'How every Aushfoods shipment is verified for moisture, mesh size, active markers, heavy metals, and microbial safety before export dispatch.',
+    body: `In international ingredient sourcing, consistency across every batch is critical for your formulation and regulatory compliance.
+
+## What Every Batch COA Covers
+- **Physical Specifications:** Mesh / cut size, bulk density, colour, and moisture limits (typically < 5% for spray-dried powders).
+- **Active Compound Markers:** Verified via **HPLC / HPTLC** (for example, Curcuminoids ≥ 95%, Withanolides ≥ 2.5–5%, Betanin ≥ 0.8%) or **GC-MS** for essential oils.
+- **Microbial Safety:** Total plate count, yeast & mould, and absence of *E. coli* and *Salmonella*.
+- **Heavy Metals & Pesticides:** Tested against strict USP/EU MRL and Aflatoxin limits.
+
+## Third-Party NABL Verification
+Upon buyer request, pre-shipment samples are independently verified at accredited laboratories such as **SGS, Eurofins, or Intertek** prior to container stuffing, alongside Phytosanitary, Certificate of Origin, MSDS, and Halal/Kosher documentation.`,
+    author: 'Aushfoods Quality Desk',
+    image: { url: '/images/indian/step-specialist.jpg', alt: 'Indian agricultural specialist inspecting fresh seedlings in greenhouse', credit: 'Aushfoods', creditUrl: '' },
+    publishedAt: new Date('2026-12-10T09:00:00Z'),
+    order: 1,
+    published: true,
+    seo: {
+      title: 'Batch COA, HPLC Assays & NABL Lab Testing Guide',
+      description: 'Learn how Aushfoods verifies natural food ingredients with batch-specific COAs, HPLC/GC-MS assays, and NABL third-party lab testing.',
+    },
+  },
+  {
+    title: 'How to Evaluate R&D Lab Samples Before Bulk Contracting',
+    slug: 'how-to-evaluate-rd-lab-samples-before-bulk-contracting',
+    excerpt: 'A practical checklist for R&D formulators ordering 100g–500g lab samples shipped globally via DHL/FedEx in 3–4 days.',
+    body: `Before committing to a commercial pallet or container load, validating an ingredient on your own bench saves time, cost, and production risk.
+
+## 1. Match Your Exact Processing Spec
+Start by locking in drying method (spray-dried, freeze-dried, or air-dried), mesh size (60–120 mesh or 200+ mesh for cosmetics), carrier policy (100% pure / carrier-free vs. maltodextrin), and maximum moisture.
+
+## 2. Run Solubility, Colour & Sensory Checks
+Test dispersion in water, pH stability inside your beverage or gummy base, and heat retention for bakery applications. Compare the lab sample directly against the attached **batch-specific Certificate of Analysis**.
+
+## 3. Sample Fee Credited Back
+Aushfoods dispatches **100g–500g lab samples globally via DHL/FedEx within 3–4 days**, with **100% of your sample fee credited back** toward your first commercial order.`,
+    author: 'Aushfoods Export Desk',
+    image: { url: '/images/indian/about-farmer.jpg', alt: 'Indian farmer holding fresh woven basket of tomatoes, chillies and herbs', credit: 'Aushfoods', creditUrl: '' },
+    publishedAt: new Date('2026-12-16T09:00:00Z'),
+    order: 2,
+    published: true,
+    seo: {
+      title: 'R&D Lab Sample Evaluation Checklist for Food Ingredients',
+      description: 'How to test 100g–500g natural ingredient samples for solubility, colour, sensory fit, and COA match before bulk ordering.',
+    },
+  },
+  {
+    title: 'Choosing Between Spray-Dried, Freeze-Dried & Air-Dried Formats',
+    slug: 'spray-dried-vs-freeze-dried-vs-air-dried-ingredients',
+    excerpt: 'Compare solubility, flavour retention, shelf life, and cost across dehydrated fruit, vegetable, and botanical ingredients from India.',
+    body: `Selecting the right drying method directly shapes product performance, clean-label claims, and landed unit cost.
+
+## Spray-Dried Powders
+Best for **beverages, smoothies, instant mixes, and nutraceutical blends**. Produces fine free-flowing 80–100 mesh powders with strong water solubility and high batch consistency.
+
+## Freeze-Dried (FD) Slices, Chunks & Powders
+Ideal for **premium snacking, cereal inclusions, chocolates, and bakery**. Removes moisture at low temperature to preserve vibrant natural colour, aroma, crisp texture, and heat-sensitive nutrients (moisture < 4–5%).
+
+## Air-Dried Flakes & Powders
+Cost-effective choice for **seasonings, soups, sauces, and ready-to-eat meals** — including red & white onion flakes, garlic granules, spinach powder, and moringa leaf powder.`,
+    author: 'Aushfoods Technical Team',
+    image: { url: '/images/indian/industry-woman-farmer.jpg', alt: 'Indian woman farmer carrying freshly harvested vegetables in wooden crate', credit: 'Aushfoods', creditUrl: '' },
+    publishedAt: new Date('2026-12-22T09:00:00Z'),
+    order: 3,
+    published: true,
+    seo: {
+      title: 'Spray-Dried vs Freeze-Dried vs Air-Dried Food Ingredients',
+      description: 'Compare solubility, nutrition, texture, and cost to choose the right dehydrated format for your food or supplement product.',
+    },
+  },
 ];

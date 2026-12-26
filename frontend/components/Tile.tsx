@@ -7,7 +7,7 @@ import { Icon } from './Icon';
 export function Tile({ href, title, text, meta, image }: { href: string; title: string; text?: string; meta?: string; image?: Img }) {
   return (
     <Link href={href} className="card group flex h-full flex-col overflow-hidden rounded-2xl!">
-      <div className="relative h-48 bg-cream">
+      <div className="relative h-72 bg-cream">
         {image?.url ? <Image src={image.url} alt={image.alt || ''} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
           : <Icon name="leaf" size={48} className="absolute inset-0 m-auto text-leaf" />}
       </div>

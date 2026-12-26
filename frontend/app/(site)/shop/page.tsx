@@ -69,7 +69,7 @@ export default async function Shop({ searchParams }: { searchParams: Promise<Rec
         </nav>
 
         <div className="grid items-start gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
-          <aside className="min-w-0 lg:sticky lg:top-44">
+          <aside className="min-w-0 lg:sticky lg:top-24">
             <span id="search" className="block scroll-mt-40" />
             <input type="checkbox" id="filters" className="peer sr-only" />
             <label htmlFor="filters" className="btn btn-outline w-full peer-focus-visible:outline-3 peer-focus-visible:outline-green lg:hidden">{f.search} &amp; {f.category}</label>
@@ -110,7 +110,7 @@ export default async function Shop({ searchParams }: { searchParams: Promise<Rec
             {data.rows.length === 0 ? (
               <p className="card mt-4 p-8 text-center">{l.empty} <Link href="/get-quote" className="link">{site.labels?.getQuote}</Link></p>
             ) : (
-              <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
+              <ul className="mt-4 grid grid-cols-1 gap-3.5 min-[420px]:grid-cols-2 sm:gap-5 md:grid-cols-3">
                 {data.rows.map((p) => <li key={p.slug}><ProductCard p={p} t={c.product} from={l.from} outOfStock={l.outOfStock} /></li>)}
               </ul>
             )}

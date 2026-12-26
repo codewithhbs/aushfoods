@@ -1,15 +1,15 @@
 {
   "hero": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Bumbu_dan_Rempah_-_rempah.jpg",
-    "alt": "chillies, ginger, garlic, turmeric and peppercorns arranged on black",
-    "credit": "Galeri ega (CC BY-SA 4.0, Wikimedia Commons)",
-    "creditUrl": "https://commons.wikimedia.org/wiki/File:Bumbu_dan_Rempah_-_rempah.jpg"
+    "url": "/images/ingredients/hero-ingredients-1.jpg",
+    "alt": "natural Indian food ingredient powders and whole spices arranged on dark slate",
+    "credit": "Aushfoods",
+    "creditUrl": ""
   },
   "who": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Woman_harvesting_wheat%2C_Raisen_district%2C_Madhya_Pradesh%2C_India_ggia_version.jpg",
-    "alt": "woman in a sari carrying cut wheat sheaves across a harvested field",
-    "credit": "Yann Forget (CC BY-SA 3.0, Wikimedia Commons)",
-    "creditUrl": "https://commons.wikimedia.org/wiki/File:Woman_harvesting_wheat,_Raisen_district,_Madhya_Pradesh,_India_ggia_version.jpg"
+    "url": "/images/ingredients/hero-ingredients-1.jpg",
+    "alt": "vibrant bowls of turmeric, beetroot, moringa, chilli powders and whole Indian spices on slate",
+    "credit": "Aushfoods",
+    "creditUrl": ""
   },
   "about": {
     "url": "/images/indian/about-farmer.jpg",
@@ -36,10 +36,10 @@
     "creditUrl": "https://commons.wikimedia.org/wiki/File:Dried_chillies_2.jpg"
   },
   "p3": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Fr%C3%A4nkische_Schweiz_Getreideernte-20210821-RM-154445.jpg",
-    "alt": "combine harvester unloading grain into a tractor trailer in a cloud of dust",
-    "credit": "Ermell (CC BY-SA 4.0, Wikimedia Commons)",
-    "creditUrl": "https://commons.wikimedia.org/wiki/File:Fr%C3%A4nkische_Schweiz_Getreideernte-20210821-RM-154445.jpg"
+    "url": "/images/ingredients/hero-ingredients-2.jpg",
+    "alt": "botanical extracts, amber essential oil droppers, freeze-dried fruits, roots and seeds on dark green slate",
+    "credit": "Aushfoods",
+    "creditUrl": ""
   },
   "p4": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Taking_rosemary_oil_from_a_bottle.jpg",

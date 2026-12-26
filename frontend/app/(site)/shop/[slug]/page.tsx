@@ -109,7 +109,9 @@ export default async function ShopProduct({ params }: Props) {
             {p.description && <section id="description" className={box}><h2 className="font-serif text-2xl font-bold text-ink mb-4">{l.description}</h2><Markdown source={p.description} /></section>}
             <section id="specification" className={box}>
               <h2 className="font-serif text-2xl font-bold text-ink mb-4">{l.specification || 'Specification'}</h2>
-              <table className="sheet"><tbody>{rows.map(([k, v]) => <tr key={k}><th scope="row" className="w-2/5 text-ink">{k}</th><td className="text-muted">{v}</td></tr>)}</tbody></table>
+              <div className="overflow-x-auto">
+                <table className="sheet"><tbody>{rows.map(([k, v]) => <tr key={k}><th scope="row" className="w-2/5 text-ink">{k}</th><td className="break-words text-muted">{v}</td></tr>)}</tbody></table>
+              </div>
               <p className="mt-4"><Link href={full} className="link font-bold text-green">{c.product.specs}</Link></p>
             </section>
             <section id="applications" className={box}>

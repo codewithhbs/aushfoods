@@ -115,7 +115,7 @@ export function Header({ data }: { data: Bootstrap }) {
                 target="_blank"
                 rel="noopener"
                 aria-label={s.label}
-                className="flex size-7 items-center justify-center rounded-full text-ink transition-colors hover:bg-gold"
+                className="flex size-7 items-center justify-center rounded-full text-ink transition-colors bg-gold"
               >
                 <SocialSvg label={s.label} />
               </a>
