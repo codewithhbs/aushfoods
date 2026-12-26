@@ -24,12 +24,37 @@ export function CartPage({ c }: { c: any }) {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
   const [online, setOnline] = useState(false);
+  const [couponInput, setCouponInput] = useState('');
+  const [appliedCoupon, setAppliedCoupon] = useState<{ code: string; discount: number; tax: number; total: number } | null>(null);
+  const [couponBusy, setCouponBusy] = useState(false);
+  const [couponErr, setCouponErr] = useState('');
   const requestId = useRef('');
   const newAttempt = () => { requestId.current = crypto.randomUUID(); };
   // A changed cart is a new order; reopening the payment window is not.
   const contents = cart.items.map((i) => `${i.packId}:${i.qty}`).join();
-  useEffect(newAttempt, [contents]);
+  useEffect(() => {
+    newAttempt();
+    setAppliedCoupon(null);
+    setCouponErr('');
+  }, [contents]);
   useEffect(() => { send<{ razorpay: boolean }>('/shop/config').then((c) => setOnline(c.razorpay)).catch(() => {}); }, []);
+
+  async function applyCoupon() {
+    if (!couponInput.trim()) return;
+    setCouponBusy(true);
+    setCouponErr('');
+    try {
+      const res = await send<{ code: string; discount: number; tax: number; total: number }>('/shop/coupon/validate', 'POST', { code: couponInput.trim() });
+      setAppliedCoupon(res);
+      setCouponInput(res.code);
+      notify(`Coupon ${res.code} applied!`);
+    } catch (e) {
+      setAppliedCoupon(null);
+      setCouponErr((e as Error).message);
+    } finally {
+      setCouponBusy(false);
+    }
+  }
 
   async function change(packId: string, qty: number) {
     setProblem('');
@@ -44,7 +69,7 @@ export function CartPage({ c }: { c: any }) {
     setBusy(true);
     setProblem('');
     try {
-      const body = { ...Object.fromEntries(new FormData(e.currentTarget)), requestId: requestId.current };
+      const body = { ...Object.fromEntries(new FormData(e.currentTarget)), couponCode: appliedCoupon?.code || '', requestId: requestId.current };
       const { number, pay } = await send<{ number: string; pay: Pay | null }>('/shop/orders', 'POST', body);
       if (pay) {
         const result = await openCheckout(pay);
@@ -64,7 +89,7 @@ export function CartPage({ c }: { c: any }) {
   if (!ready) return <p className="py-8">…</p>;
   if (!cart.items.length) {
     return (
-      <div className="card mx-auto mt-8 max-w-md p-10 text-center">
+      <div className="mx-auto mt-8 max-w-md p-10 text-center">
         <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-mint text-green"><Icon name="cart" size={30} /></span>
         <p className="mt-4 text-lg font-bold">{t.empty}</p>
         <Link href="/shop" className="btn btn-solid mt-5">{t.browse}</Link>
@@ -153,17 +178,61 @@ export function CartPage({ c }: { c: any }) {
           )}
         </div>
 
-        <aside className="card p-5 lg:sticky lg:top-44">
+        <aside className="card p-5 lg:sticky lg:top-24">
           <h2 className="h3">Order summary</h2>
+          {user && (
+            <div className="mt-4 rounded-xl border border-line bg-cream/60 p-3">
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="Coupon code"
+                  aria-label="Coupon code"
+                  value={couponInput}
+                  onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                  className="field min-h-10! flex-1 bg-white px-3 text-xs uppercase"
+                />
+                {appliedCoupon ? (
+                  <button
+                    type="button"
+                    onClick={() => { setAppliedCoupon(null); setCouponInput(''); setCouponErr(''); }}
+                    className="btn btn-outline min-h-10! px-3! text-xs!"
+                  >
+                    Remove
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={couponBusy || !couponInput.trim()}
+                    onClick={applyCoupon}
+                    className="btn btn-solid min-h-10! px-4! text-xs!"
+                  >
+                    {couponBusy ? '…' : 'Apply'}
+                  </button>
+                )}
+              </div>
+              {appliedCoupon && (
+                <p className="mt-2 text-xs font-bold text-green-deep">
+                  ✓ {appliedCoupon.code} applied — you save {inr(appliedCoupon.discount)}
+                </p>
+              )}
+              {couponErr && <p role="alert" className="mt-2 text-xs font-semibold text-chili">{couponErr}</p>}
+            </div>
+          )}
           <dl className="mt-4 grid grid-cols-2 gap-y-2">
             <dt>{t.subtotal}</dt><dd className="text-right">{inr(cart.subtotal)}</dd>
-            {cart.discount > 0 && <><dt>{t.discount}</dt><dd className="text-right">−{inr(cart.discount)}</dd></>}
-            <dt>{t.tax}</dt><dd className="text-right">{inr(cart.tax)}</dd>
-            <dt className="border-t border-line pt-3 text-lg font-extrabold">{t.total}</dt><dd className="border-t border-line pt-3 text-right text-lg font-extrabold">{inr(cart.total)}</dd>
+            {(appliedCoupon?.discount ?? cart.discount) > 0 && (
+              <>
+                <dt className="font-semibold text-green-deep">{t.discount}{appliedCoupon ? ` (${appliedCoupon.code})` : ''}</dt>
+                <dd className="text-right font-semibold text-green-deep">−{inr(appliedCoupon?.discount ?? cart.discount)}</dd>
+              </>
+            )}
+            <dt>{t.tax}</dt><dd className="text-right">{inr(appliedCoupon?.tax ?? cart.tax)}</dd>
+            <dt className="border-t border-line pt-3 text-lg font-extrabold">{t.total}</dt>
+            <dd className="border-t border-line pt-3 text-right text-lg font-extrabold">{inr(appliedCoupon?.total ?? cart.total)}</dd>
           </dl>
           <p role="alert" className="mt-3 text-chili">{problem || error}</p>
           {user ? (
-            <button form="checkout" className="btn btn-solid w-full rounded-full!" disabled={busy}>{busy ? t.placing : `${t.place} · ${inr(cart.total)}`}</button>
+            <button form="checkout" className="btn btn-solid w-full rounded-full!" disabled={busy}>{busy ? t.placing : `${t.place} · ${inr(appliedCoupon?.total ?? cart.total)}`}</button>
           ) : (
             <>
               <Link href="/login?next=/cart" className="btn btn-solid w-full rounded-full!">{t.signInFirst}</Link>

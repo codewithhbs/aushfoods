@@ -1,4 +1,4 @@
-import { CartEventModel, CounterModel, OrderModel, PackModel } from '../models/commerce.js';
+import { CartEventModel, CounterModel, CouponModel, OrderModel, PackModel } from '../models/commerce.js';
 import { bustCache } from './redis.js';
 
 export class OrderError extends Error {
@@ -43,6 +43,21 @@ export function totals(lines, discount = 0) {
   return { subtotal, discount: off, tax, total: money(subtotal - off + tax) };
 }
 
+/** Validates a coupon code against the subtotal and returns { coupon, discount }. */
+export async function evaluateCoupon(rawCode, subtotal) {
+  const code = String(rawCode || '').trim().toUpperCase();
+  if (!code) return { coupon: null, discount: 0 };
+  const coupon = await CouponModel.findOne({ code }).lean();
+  if (!coupon || !coupon.active) throw new OrderError('Invalid or inactive coupon code');
+  if (coupon.expiresAt && new Date(coupon.expiresAt).getTime() < Date.now()) throw new OrderError('This coupon has expired');
+  if (coupon.usageLimit !== null && coupon.usedCount >= coupon.usageLimit) throw new OrderError('Coupon usage limit reached');
+  if (coupon.minOrder > 0 && subtotal < coupon.minOrder) throw new OrderError(`Minimum order of ₹${coupon.minOrder} required for ${coupon.code}`);
+  let discount = coupon.type === 'percent' ? (subtotal * coupon.value) / 100 : coupon.value;
+  if (coupon.maxDiscount !== null && coupon.maxDiscount > 0) discount = Math.min(discount, coupon.maxDiscount);
+  discount = money(Math.min(Math.max(discount, 0), subtotal));
+  return { coupon, discount };
+}
+
 export async function restock(items) {
   await Promise.all(items.map((i) => PackModel.updateOne({ _id: i.pack , stock: { $ne: null } }, { $inc: { stock: i.qty || 0 } })));
 }
@@ -79,6 +94,7 @@ export async function createOrder(o) {
       channel: o.channel,
       items: lines,
       ...totals(lines, o.discount),
+      couponCode: o.couponCode || '',
       paymentMethod: o.paymentMethod,
       paymentStatus: pos ? 'paid' : 'unpaid',
       status,
@@ -89,6 +105,9 @@ export async function createOrder(o) {
       gstin: o.gstin,
       requestId: o.requestId,
     });
+    if (o.couponCode) {
+      await CouponModel.updateOne({ code: o.couponCode }, { $inc: { usedCount: 1 } });
+    }
     if (o.user && o.paymentMethod !== 'razorpay') await CartEventModel.insertMany(lines.map((l) => ({ user: o.user, action: 'ordered', productName: l.name, packLabel: l.packLabel, qty: l.qty })));
     await bustCache(); // stock changed
     return order.toObject();

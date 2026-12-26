@@ -11,17 +11,19 @@ export function useList<T = any>(path: string, initial: Record<string, string> =
   const [data, setData] = useState<{ rows: T[]; total: number; page: number; pages: number } | null>(null);
   const [error, setError] = useState('');
   const [tick, setTick] = useState(0);
-  const query = new URLSearchParams(Object.entries(filter).filter(([, v]) => v)).toString();
+  const params = new URLSearchParams(Object.entries(filter).filter(([, v]) => v));
+  params.set('page', String(page));
+  const query = params.toString();
 
   useEffect(() => {
     let current = true;
     const id = setTimeout(() => {
-      api(`${path}?${query}&page=${page}`)
+      api(`${path}?${query}`)
         .then((d) => { if (current) { setData(d); setError(''); } })
         .catch((e) => current && setError(e.message));
     }, filter.q ? 250 : 0); // wait for typing to pause
     return () => { current = false; clearTimeout(id); };
-  }, [path, query, page, tick]);
+  }, [path, query, tick]);
 
   return {
     data, error, filter, page, setPage,
@@ -30,25 +32,125 @@ export function useList<T = any>(path: string, initial: Record<string, string> =
   };
 }
 
+function pageRange(current: number, total: number): (number | '...')[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const out: (number | '...')[] = [1];
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+  if (start > 2) out.push('...');
+  for (let i = start; i <= end; i++) out.push(i);
+  if (end < total - 1) out.push('...');
+  out.push(total);
+  return out;
+}
+
 export function Pager({ page, pages, total, onPage }: { page: number; pages: number; total: number; onPage: (n: number) => void }) {
+  const safePages = Math.max(1, pages);
+  const items = pageRange(page, safePages);
+  const pill = 'inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-full border px-2.5 text-xs font-bold tabular-nums transition-all';
+
   return (
-    <nav aria-label="Pagination" className="mt-4 flex flex-wrap items-center gap-3">
-      <button type="button" className="btn btn-outline" disabled={page <= 1} onClick={() => onPage(page - 1)}>Previous</button>
-      <span>Page {page} of {pages} · {total} total</span>
-      <button type="button" className="btn btn-outline" disabled={page >= pages} onClick={() => onPage(page + 1)}>Next</button>
+    <nav aria-label="Pagination" className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e3e8de] bg-white px-4 py-3 shadow-xs">
+      <p className="text-xs font-semibold text-muted">
+        Page <strong className="text-ink">{page}</strong> of <strong className="text-ink">{safePages}</strong> · <strong className="text-ink">{total}</strong> total
+      </p>
+
+      {safePages > 1 && (
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            disabled={page <= 1}
+            onClick={() => onPage(page - 1)}
+            className={`${pill} gap-1 border-[#cfd6ca] bg-white px-3.5 text-ink hover:border-green hover:bg-mint hover:text-green-deep disabled:cursor-not-allowed disabled:opacity-45`}
+          >
+            ← Prev
+          </button>
+
+          {items.map((n, idx) =>
+            n === '...' ? (
+              <span key={`e-${idx}`} className="px-1 text-xs font-bold text-muted" aria-hidden="true">…</span>
+            ) : (
+              <button
+                key={n}
+                type="button"
+                aria-current={n === page ? 'page' : undefined}
+                onClick={() => onPage(n)}
+                className={`${pill} ${
+                  n === page
+                    ? 'border-green bg-green text-white shadow-xs'
+                    : 'border-[#dfe6d8] bg-white text-ink hover:border-green hover:bg-mint hover:text-green-deep'
+                }`}
+              >
+                {n}
+              </button>
+            ),
+          )}
+
+          <button
+            type="button"
+            disabled={page >= safePages}
+            onClick={() => onPage(page + 1)}
+            className={`${pill} gap-1 border-[#cfd6ca] bg-white px-3.5 text-ink hover:border-green hover:bg-mint hover:text-green-deep disabled:cursor-not-allowed disabled:opacity-45`}
+          >
+            Next →
+          </button>
+        </div>
+      )}
     </nav>
   );
 }
 
 export function Search({ value, onChange, placeholder = 'Search' }: { value?: string; onChange: (v: string) => void; placeholder?: string }) {
-  return <input type="search" aria-label={placeholder} placeholder={placeholder} className="field w-full sm:max-w-64" value={value || ''} onChange={(e) => onChange(e.target.value)} />;
+  return (
+    <div className="relative w-full sm:max-w-72">
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-3.5-3.5" />
+      </svg>
+      <input
+        type="search"
+        aria-label={placeholder}
+        placeholder={placeholder}
+        className="field w-full pl-9! pr-8!"
+        value={value || ''}
+        onChange={(e) => onChange(e.target.value)}
+      />
+      {value && (
+        <button
+          type="button"
+          aria-label="Clear search"
+          onClick={() => onChange('')}
+          className="absolute top-1/2 right-2.5 flex size-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-xs font-bold text-muted hover:bg-line hover:text-ink"
+        >
+          ×
+        </button>
+      )}
+    </div>
+  );
 }
 
 export function Select({ label, value, onChange, options }: { label: string; value?: string; onChange: (v: string) => void; options: (string | [string, string])[] }) {
   return (
-    <select aria-label={label} className="field w-full sm:max-w-48" value={value || ''} onChange={(e) => onChange(e.target.value)}>
+    <select
+      aria-label={label}
+      className="field w-full cursor-pointer bg-white sm:max-w-52"
+      value={value || ''}
+      onChange={(e) => onChange(e.target.value)}
+    >
       <option value="">{label}</option>
-      {options.map((o) => { const [v, t] = Array.isArray(o) ? o : [o, o]; return <option key={v} value={v}>{t}</option>; })}
+      {options.map((o) => {
+        const [v, t] = Array.isArray(o) ? o : [o, o];
+        return <option key={v} value={v}>{t}</option>;
+      })}
     </select>
   );
 }

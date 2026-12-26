@@ -81,6 +81,7 @@ const Order = new Schema(
     items: { type: [Line], required: true },
     subtotal: Number,
     discount: { type: Number, default: 0 },
+    couponCode: { type: String, default: '' },
     tax: { type: Number, default: 0 },
     total: Number,
     paymentMethod: { type: String, enum: ['cod', 'bank', 'razorpay', 'cash', 'upi', 'card'], required: true },
@@ -116,6 +117,22 @@ const Otp = new Schema({
 
 const Counter = new Schema({ _id: String, value: { type: Number, default: 0 } });
 
+const Coupon = new Schema(
+  {
+    code: { type: String, required: true, unique: true, uppercase: true, trim: true },
+    description: { type: String, default: '', trim: true },
+    type: { type: String, enum: ['percent', 'flat'], default: 'percent' },
+    value: { type: Number, required: true, min: 0 },
+    minOrder: { type: Number, default: 0, min: 0 },
+    maxDiscount: { type: Number, default: null },
+    usageLimit: { type: Number, default: null },
+    usedCount: { type: Number, default: 0, min: 0 },
+    expiresAt: { type: Date, default: null },
+    active: { type: Boolean, default: true },
+  },
+  { timestamps: true },
+);
+
 export const PackModel = model('Pack', Pack);
 export const UserModel = model('User', User);
 export const CartModel = model('Cart', Cart);
@@ -123,3 +140,4 @@ export const CartEventModel = model('CartEvent', CartEvent);
 export const OrderModel = model('Order', Order);
 export const OtpModel = model('Otp', Otp);
 export const CounterModel = model('Counter', Counter);
+export const CouponModel = model('Coupon', Coupon);

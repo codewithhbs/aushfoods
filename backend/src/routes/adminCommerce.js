@@ -3,7 +3,7 @@ import { isValidObjectId } from 'mongoose';
 import { z } from 'zod';
 import { ProductModel } from '../models/catalog.js';
 import { LeadModel } from '../models/lead.js';
-import { CartEventModel, CartModel, ORDER_STATUSES, OrderModel, PackModel, UserModel } from '../models/commerce.js';
+import { CartEventModel, CartModel, CouponModel, ORDER_STATUSES, OrderModel, PackModel, UserModel } from '../models/commerce.js';
 import { sendInvoice } from '../services/invoice.js';
 import { revalidateSite } from '../services/revalidate.js';
 import { VariantError, readVariants, saveVariants, variantsBody } from '../services/variants.js';
@@ -243,4 +243,41 @@ commerceAdmin.post('/pos/orders', async (req, res) => {
     requestId: body.requestId,
   });
   res.status(201).json(order);
+});
+
+/* ---------- coupons ---------- */
+const couponBody = z.object({
+  code: z.string().trim().toUpperCase().min(2, 'Enter a coupon code').max(40).regex(/^[A-Z0-9_-]+$/, 'Use letters, numbers, - or _'),
+  description: z.string().trim().max(160).default(''),
+  type: z.enum(['percent', 'flat']),
+  value: z.coerce.number().positive('Enter a positive value'),
+  minOrder: z.coerce.number().min(0).default(0),
+  maxDiscount: z.union([z.literal(''), z.null(), z.coerce.number().min(0)]).transform((v) => (v === '' || v === null ? null : v)),
+  usageLimit: z.union([z.literal(''), z.null(), z.coerce.number().int().min(1)]).transform((v) => (v === '' || v === null ? null : v)),
+  expiresAt: z.union([z.literal(''), z.null(), z.string()]).transform((v) => (v ? new Date(v) : null)),
+  active: z.boolean().default(true),
+});
+
+commerceAdmin.get('/coupons', async (_req, res) => {
+  res.json(await CouponModel.find().sort({ createdAt: -1 }).lean());
+});
+
+commerceAdmin.post('/coupons', async (req, res) => {
+  const body = couponBody.parse(req.body);
+  if (body.type === 'percent' && body.value > 100) return res.status(400).json({ error: 'Percentage discount cannot exceed 100%' });
+  if (await CouponModel.exists({ code: body.code })) return res.status(409).json({ error: `Coupon ${body.code} already exists` });
+  res.status(201).json(await CouponModel.create(body));
+});
+
+commerceAdmin.patch('/coupons/:id', async (req, res) => {
+  if (!isValidObjectId(req.params.id)) return notFound(res);
+  const body = couponBody.partial().parse(req.body);
+  const saved = await CouponModel.findByIdAndUpdate(req.params.id, { $set: body }, { returnDocument: 'after', runValidators: true }).lean();
+  return saved ? res.json(saved) : notFound(res);
+});
+
+commerceAdmin.delete('/coupons/:id', async (req, res) => {
+  if (!isValidObjectId(req.params.id)) return notFound(res);
+  const deleted = await CouponModel.findByIdAndDelete(req.params.id);
+  return deleted ? res.json({ ok: true }) : notFound(res);
 });

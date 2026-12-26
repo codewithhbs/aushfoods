@@ -6,7 +6,7 @@ import { sameOrigin } from '../middleware/auth.js';
 import { USER_COOKIE, currentUser, profile, requireUser, signUser, userCookie } from '../middleware/user.js';
 import { CartEventModel, CartModel, OrderModel, UserModel } from '../models/commerce.js';
 import { sendOtp, verifyOtp } from '../services/otp.js';
-import { createOrder, priceLines, restock, totals, } from '../services/orders.js';
+import { createOrder, evaluateCoupon, priceLines, restock, totals, } from '../services/orders.js';
 import { bustCache } from '../services/redis.js';
 import { ProductModel } from '../models/catalog.js';
 import { PackModel } from '../models/commerce.js';
@@ -152,6 +152,17 @@ shopRouter.post('/cart/merge', async (req, res) => {
   res.json(await priced(items));
 });
 
+shopRouter.post('/coupon/validate', async (req, res) => {
+  const { code } = z.object({ code: z.string().trim().min(1, 'Enter a coupon code').max(40) }).parse(req.body);
+  const items = await stored(res.locals.user._id);
+  if (!items.length) return res.status(400).json({ error: 'Your cart is empty' });
+  const lines = await priceLines(items, true);
+  const base = totals(lines);
+  const { coupon, discount } = await evaluateCoupon(code, base.subtotal);
+  const updated = totals(lines, discount);
+  res.json({ code: coupon.code, description: coupon.description, type: coupon.type, value: coupon.value, ...updated });
+});
+
 shopRouter.post('/orders', limit(env.isProd ? 15 : 100), async (req, res) => {
   const body = z
     .object({
@@ -162,6 +173,7 @@ shopRouter.post('/orders', limit(env.isProd ? 15 : 100), async (req, res) => {
       paymentMethod: z.enum(['cod', 'bank', 'razorpay']),
       state: z.string().trim().min(2, 'Choose your state').max(50),
       gstin: z.string().trim().toUpperCase().regex(/^(\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z])?$/, 'Check the GSTIN').default(''),
+      couponCode: z.string().trim().max(40).default(''),
       requestId: z.uuid(),
     })
     .parse(req.body);
@@ -181,6 +193,17 @@ shopRouter.post('/orders', limit(env.isProd ? 15 : 100), async (req, res) => {
 
   const items = await stored(user._id);
   if (!items.length) return res.status(400).json({ error: 'Your cart is empty' });
+
+  let discount = 0;
+  let couponCode = '';
+  if (body.couponCode) {
+    const lines = await priceLines(items, true);
+    const sub = totals(lines).subtotal;
+    const resCoupon = await evaluateCoupon(body.couponCode, sub);
+    discount = resCoupon.discount;
+    couponCode = resCoupon.coupon?.code || '';
+  }
+
   const order = await createOrder({
     lines: items,
     channel: 'online',
@@ -191,12 +214,24 @@ shopRouter.post('/orders', limit(env.isProd ? 15 : 100), async (req, res) => {
     note: body.note,
     state: body.state,
     gstin: body.gstin,
+    discount,
+    couponCode,
     by: 'customer',
     requestId: body.requestId,
   });
   // An online payment keeps the cart until the money arrives.
   if (!online) await CartModel.updateOne({ user: user._id }, { $set: { items: [] } });
-  await UserModel.updateOne({ _id: user._id }, { $set: { name: user.name || body.name, company: body.company, address: body.address } });
+
+  // Persist both primary address and saved addresses array on user dashboard (deduplicated).
+  const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const existingAddrs = Array.isArray(user.addresses) ? user.addresses : [];
+  const alreadySaved = existingAddrs.some((a) => norm(a.address) === norm(body.address));
+  const update = { $set: { name: user.name || body.name, company: body.company, address: body.address } };
+  if (!alreadySaved) {
+    const label = existingAddrs.length === 0 ? 'Primary' : `Address ${existingAddrs.length + 1}`;
+    update.$push = { addresses: { label, address: body.address, state: body.state } };
+  }
+  await UserModel.updateOne({ _id: user._id }, update);
   await reply(order);
 });
 

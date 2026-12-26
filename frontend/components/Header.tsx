@@ -46,7 +46,7 @@ const DEFAULT_SOCIALS = [
 
 export function Header({ data }: { data: Bootstrap }) {
   const { pillars, industries, settings } = data;
-  const { count } = useCart();
+  const { count, user } = useCart();
   const pathname = usePathname();
   const router = useRouter();
   const isHome = pathname === '/';
@@ -236,6 +236,17 @@ export function Header({ data }: { data: Bootstrap }) {
             </button>
 
             <Link
+              href={user ? '/account' : '/login'}
+              aria-label={user ? 'Dashboard' : 'Sign in'}
+              title={user ? `Dashboard (${user.name || user.phone})` : 'Sign in'}
+              className={`flex size-10 items-center justify-center rounded-full transition-all hover:bg-gold hover:text-ink ${
+                user ? 'bg-green text-white ring-2 ring-gold/70' : 'bg-white/12 text-white'
+              }`}
+            >
+              <Icon name={user ? 'grid' : 'user'} size={18} />
+            </Link>
+
+            <Link
               href="/cart"
               aria-label={`Cart (${count})`}
               className="relative flex size-10 items-center justify-center rounded-full bg-white/12 text-white transition-all hover:bg-gold hover:text-ink"
@@ -300,6 +311,9 @@ export function Header({ data }: { data: Bootstrap }) {
               <Link href="/industries" onClick={() => setMobileOpen(false)} className="py-1.5 hover:text-gold">Industries</Link>
               <Link href="/shop" onClick={() => setMobileOpen(false)} className="py-1.5 hover:text-gold">Shop</Link>
               <Link href="/quality-compliance" onClick={() => setMobileOpen(false)} className="py-1.5 hover:text-gold">Quality</Link>
+              <Link href={user ? '/account' : '/login'} onClick={() => setMobileOpen(false)} className="py-1.5 text-gold">
+                {user ? 'My Dashboard' : 'Sign in / Register'}
+              </Link>
               <Link href="/request-sample" onClick={() => setMobileOpen(false)} className="py-1.5 text-gold">Request R&amp;D Sample</Link>
               <Link href="/get-quote" onClick={() => setMobileOpen(false)} className="py-1.5 text-gold">Bulk Quote</Link>
             </nav>

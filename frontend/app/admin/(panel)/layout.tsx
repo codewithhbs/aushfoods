@@ -35,7 +35,7 @@ export default function Panel({ children }: { children: React.ReactNode }) {
   const known = ['products', 'categories', 'pillars', 'industries', 'posts', 'faqs', 'pages'];
   const groups: [string, [string, string, string][]][] = [
     ['Overview', [['dashboard', 'Dashboard', 'grid']]],
-    ['Sales & CRM', [['pos', 'Point of sale', 'cart'], ['orders', 'Orders', 'truck'], ['carts', 'Active carts', 'snack'], ['leads', 'Enquiries', 'mail'], ['users', 'Customers', 'user']]],
+    ['Sales & CRM', [['pos', 'Point of sale', 'cart'], ['orders', 'Orders', 'truck'], ['coupons', 'Coupons', 'shield'], ['carts', 'Active carts', 'snack'], ['leads', 'Enquiries', 'mail'], ['users', 'Customers', 'user']]],
     ['Catalogue', ['products', 'categories', 'pillars', 'industries'].filter((k) => resources[k]).map((k) => [...entry(k), 'box'] as [string, string, string])],
     ['Content', [['slider', 'Hero slider', 'drop'] as [string, string, string], ...[...['posts', 'faqs', 'pages'].filter((k) => resources[k]), ...Object.keys(resources).filter((k) => !known.includes(k))].map((k) => [...entry(k), 'leaf'] as [string, string, string])]],
     ['System', [['settings', 'Settings', 'shield']]],
