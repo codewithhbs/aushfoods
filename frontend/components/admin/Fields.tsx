@@ -139,8 +139,8 @@ export function Field({ def, value, onChange, options, certifications }: {
         <div className="space-y-2">
           {(value || []).map((l: any, i: number) => (
             <div key={i} className="flex flex-wrap gap-2">
-              <input aria-label="Link label" placeholder="Label" className="field max-w-48" value={l.label || ''} onChange={(e) => onChange(value.map((o: any, j: number) => (j === i ? { ...o, label: e.target.value } : o)))} />
-              <input aria-label="Link URL" placeholder="https://" className="field max-w-96" value={l.url || ''} onChange={(e) => onChange(value.map((o: any, j: number) => (j === i ? { ...o, url: e.target.value } : o)))} />
+              <input aria-label="Link label" placeholder="Label" className="field w-full sm:max-w-48" value={l.label || ''} onChange={(e) => onChange(value.map((o: any, j: number) => (j === i ? { ...o, label: e.target.value } : o)))} />
+              <input aria-label="Link URL" placeholder="https://" className="field w-full sm:max-w-96" value={l.url || ''} onChange={(e) => onChange(value.map((o: any, j: number) => (j === i ? { ...o, url: e.target.value } : o)))} />
               <button type="button" className="cursor-pointer text-sm text-chili underline" onClick={() => onChange(value.filter((_: any, j: number) => j !== i))}>Remove</button>
             </div>
           ))}

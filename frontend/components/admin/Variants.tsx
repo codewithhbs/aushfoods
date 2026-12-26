@@ -58,21 +58,44 @@ export function Variants({ productId }: { productId: string }) {
   }
 
   return (
-    <section className="mt-10 border-t-2 border-ink pt-4">
-      <h2 className="text-xl">Variants, price and stock</h2>
-      <p className="text-sm text-muted">Up to 3 options, for example Pack size and Mesh. Empty stock means not tracked.</p>
-      <div className="mt-3 space-y-2">
+    <section className="card mt-6 p-5 sm:p-6">
+      <div className="mb-4 border-b border-[#eef2ea] pb-3">
+        <h2 className="text-lg font-bold text-ink">Variants, price &amp; stock</h2>
+        <p className="text-xs text-muted">
+          Define up to 3 variation attributes (e.g. <strong>Pack size</strong>, <strong>Mesh</strong>, <strong>Grade</strong>). Leave Stock empty if not tracked.
+        </p>
+      </div>
+      <div className="space-y-3 rounded-xl border border-[#e3e8de] bg-[#f8faf6] p-4">
+        <p className="text-xs font-bold uppercase tracking-wider text-muted">Variation options (attributes)</p>
         {names.map((n, i) => (
-          <div key={i} className="flex flex-wrap items-center gap-2">
-            <input aria-label={`Option ${i + 1} name`} placeholder="Option name" className="field max-w-40" value={n} onChange={(e) => setNames(names.map((x, j) => (j === i ? e.target.value : x)))} />
-            <input aria-label={`Values for ${n}`} placeholder="250 g, 500 g, 1 kg" className="field max-w-sm" value={values[i]} onChange={(e) => setValues(values.map((x, j) => (j === i ? e.target.value : x)))} />
-            {names.length > 1 && i === names.length - 1 && <button type="button" className="cursor-pointer text-chili underline" onClick={() => setOptionCount(names.slice(0, -1))}>Remove option</button>}
+          <div key={i} className="grid gap-2 sm:grid-cols-[12rem_minmax(0,1fr)_auto] sm:items-end">
+            <label className="block text-xs font-semibold text-muted">
+              Option {i + 1} name
+              <input aria-label={`Option ${i + 1} name`} placeholder="e.g. Pack size" className="field mt-1" value={n} onChange={(e) => setNames(names.map((x, j) => (j === i ? e.target.value : x)))} />
+            </label>
+            <label className="block text-xs font-semibold text-muted">
+              Values for {n || `Option ${i + 1}`} (comma-separated, for auto-generate)
+              <input aria-label={`Values for ${n}`} placeholder="e.g. 250 g, 500 g, 1 kg" className="field mt-1" value={values[i]} onChange={(e) => setValues(values.map((x, j) => (j === i ? e.target.value : x)))} />
+            </label>
+            {names.length > 1 && i === names.length - 1 ? (
+              <button type="button" className="btn h-10! min-h-0! border-chili/30 bg-chili/5 text-xs! text-chili hover:bg-chili hover:text-white" onClick={() => setOptionCount(names.slice(0, -1))}>
+                Remove option
+              </button>
+            ) : <div />}
           </div>
         ))}
-        <div className="flex flex-wrap gap-3">
-          {names.length < 3 && <button type="button" className="link cursor-pointer" onClick={() => setOptionCount([...names, ''])}>Add option</button>}
-          <button type="button" className="btn btn-outline" onClick={generate}>Generate variants</button>
-          <button type="button" className="link cursor-pointer" onClick={() => setRows([...rows, blank(names.map(() => ''))])}>Add one row</button>
+        <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          {names.length < 3 && (
+            <button type="button" className="btn btn-outline h-9! min-h-0! text-xs!" onClick={() => setOptionCount([...names, ''])}>
+              + Add option (e.g. Mesh / Grade)
+            </button>
+          )}
+          <button type="button" className="btn btn-outline h-9! min-h-0! border-green/40 bg-mint text-xs! text-green-deep hover:bg-leaf" onClick={generate}>
+            Generate combinations
+          </button>
+          <button type="button" className="link ml-auto cursor-pointer text-xs" onClick={() => setRows([...rows, blank(names.map(() => ''))])}>
+            + Add single row manually
+          </button>
         </div>
       </div>
 

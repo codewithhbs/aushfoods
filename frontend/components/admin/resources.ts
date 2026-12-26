@@ -37,16 +37,6 @@ export const resources: Record<string, Resource> = {
       order, published, seo,
     ],
   },
-  packs: {
-    label: 'Variants and stock', singular: 'variant', title: 'label', columns: ['product.name', 'label', 'price', 'stock', 'active'], fixed: true,
-    filters: [{ key: 'product', label: 'All products', source: 'products' }, { key: 'level', label: 'Any stock', options: [['low', 'Low (10 or less)'], ['out', 'Out of stock']] }, { key: 'active', label: 'Active or not', options: [['true', 'Active'], ['false', 'Inactive']] }],
-    fields: [
-      { key: 'price', label: 'Price in ₹, before tax', type: 'number' },
-      { key: 'stock', label: 'Stock', type: 'optnumber', help: 'Leave empty to sell without tracking stock. Add or remove variants on the product page.' },
-      { key: 'sku', label: 'SKU', type: 'text' },
-      { key: 'active', label: 'Active', type: 'bool' },
-    ],
-  },
   categories: {
     filters: [{ key: 'pillar', label: 'All pillars', source: 'pillars' }, live],
     label: 'Categories', singular: 'category', title: 'name', columns: ['name', 'slug', 'published'],

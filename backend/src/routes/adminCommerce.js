@@ -109,6 +109,17 @@ commerceAdmin.patch('/users/:id', async (req, res) => {
   res.json(user);
 });
 
+commerceAdmin.delete('/users/:id', async (req, res) => {
+  const user = isValidObjectId(req.params.id) ? await UserModel.findById(req.params.id) : null;
+  if (!user) return notFound(res);
+  await Promise.all([
+    CartModel.deleteOne({ user: user._id }),
+    CartEventModel.deleteMany({ user: user._id }),
+    UserModel.deleteOne({ _id: user._id }),
+  ]);
+  res.json({ ok: true });
+});
+
 /* ---------- carts that have items ---------- */
 commerceAdmin.get('/carts', async (req, res) => {
   const filter = { 'items.0': { $exists: true } };

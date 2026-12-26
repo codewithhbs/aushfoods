@@ -41,12 +41,12 @@ export function Pager({ page, pages, total, onPage }: { page: number; pages: num
 }
 
 export function Search({ value, onChange, placeholder = 'Search' }: { value?: string; onChange: (v: string) => void; placeholder?: string }) {
-  return <input type="search" aria-label={placeholder} placeholder={placeholder} className="field max-w-64" value={value || ''} onChange={(e) => onChange(e.target.value)} />;
+  return <input type="search" aria-label={placeholder} placeholder={placeholder} className="field w-full sm:max-w-64" value={value || ''} onChange={(e) => onChange(e.target.value)} />;
 }
 
 export function Select({ label, value, onChange, options }: { label: string; value?: string; onChange: (v: string) => void; options: (string | [string, string])[] }) {
   return (
-    <select aria-label={label} className="field max-w-48" value={value || ''} onChange={(e) => onChange(e.target.value)}>
+    <select aria-label={label} className="field w-full sm:max-w-48" value={value || ''} onChange={(e) => onChange(e.target.value)}>
       <option value="">{label}</option>
       {options.map((o) => { const [v, t] = Array.isArray(o) ? o : [o, o]; return <option key={v} value={v}>{t}</option>; })}
     </select>

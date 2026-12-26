@@ -79,7 +79,7 @@ export function Header({ data }: { data: Bootstrap }) {
           <Icon name={open === 'mobile' ? 'close' : 'menu'} />
         </button>
         <Link href="/" className="shrink-0 max-nav:mr-auto" onClick={() => setOpen(null)}>
-          <Image src={settings.wordmark?.url || '/brand/wordmark.png'} alt={settings.wordmark?.alt || settings.siteName} width={480} height={76} priority className="h-auto w-32 sm:w-40" />
+          <Image src="/brand/logo.png" alt={settings.siteName || 'Aushfoods'} width={220} height={146} priority className="h-12 w-auto object-contain sm:h-14" />
         </Link>
 
         <SearchBar label={t.search} pillars={pillars} className="hidden max-w-2xl flex-1 md:flex" />

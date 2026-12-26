@@ -3,10 +3,51 @@ import Link from 'next/link';
 import Script from 'next/script';
 import { bootstrap } from '@/lib/api';
 import { abs } from '@/lib/seo';
+import { FooterNewsletter, ScrollTopButton } from './FooterClient';
 import { Header } from './Header';
 import { Icon } from './Icon';
 import { CartProvider } from './shop/CartProvider';
 import { JsonLd } from './JsonLd';
+
+function SocialGlyph({ label }: { label: string }) {
+  const k = label.toLowerCase();
+  if (k.includes('insta')) {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  if (k.includes('face')) {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+      </svg>
+    );
+  }
+  if (k.includes('you')) {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="2" y="5" width="20" height="14" rx="4" /><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  if (k.includes('link')) {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" />
+      </svg>
+    );
+  }
+  if (k.includes('twit') || k === 'x') {
+    return (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M4 4l16 16M20 4L4 20" />
+      </svg>
+    );
+  }
+  return <span className="text-xs font-bold uppercase">{label.slice(0, 2)}</span>;
+}
 
 export async function SiteShell({ children }: { children: React.ReactNode }) {
   const data = await bootstrap();
@@ -21,45 +62,118 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
       <Header data={data} />
       <main id="main" tabIndex={-1}>{children}</main>
 
-      <footer className="bg-gradient-to-b from-green-deep to-[#04440a] text-white [&_a:focus-visible]:outline-gold">
-        <div className="wrap grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.3fr]">
+      <footer className="bg-[#101311] text-white [&_a:focus-visible]:outline-gold">
+        <FooterNewsletter />
+
+        <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.35fr]">
           <div>
-            <Image src={s.wordmark?.url || '/brand/wordmark.png'} alt={s.siteName} width={480} height={76} className="h-auto w-48 brightness-0 invert" />
-            <p className="mt-3 text-[0.9375rem]">{f.tagline}</p>
-            {!!s.certifications?.length && <p className="mt-3 max-w-xs text-sm text-white/75">{site.labels?.certifications}: {s.certifications.join(', ')}</p>}
+            <Link href="/" className="inline-flex items-center rounded-xl bg-white px-4 py-2.5 shadow-sm">
+              <Image src="/brand/logo.png" alt={s.siteName || 'Aushfoods'} width={200} height={132} className="h-11 w-auto object-contain" />
+            </Link>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">{f.tagline}</p>
+            {!!s.certifications?.length && (
+              <p className="mt-3 max-w-xs text-xs text-white/50">
+                {site.labels?.certifications}: {s.certifications.join(' · ')}
+              </p>
+            )}
             {!!s.socials?.length && (
-              <ul className="mt-4 flex flex-wrap gap-3">
-                {s.socials.map((x) => <li key={x.url}><a href={x.url} aria-label={x.label} title={x.label} rel="noopener" target="_blank" className="flex size-10 items-center justify-center rounded-full bg-white font-bold text-green-deep">{x.label.slice(0, 2)}</a></li>)}
+              <ul className="mt-5 flex flex-wrap gap-2.5">
+                {s.socials.map((x) => (
+                  <li key={x.url}>
+                    <a
+                      href={x.url}
+                      aria-label={x.label}
+                      title={x.label}
+                      rel="noopener"
+                      target="_blank"
+                      className="flex size-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/75 transition-colors hover:border-green hover:bg-green hover:text-white"
+                    >
+                      <SocialGlyph label={x.label} />
+                    </a>
+                  </li>
+                ))}
               </ul>
             )}
           </div>
+
           <div>
-            <h2 className="font-sans text-base font-bold">{f.linksTitle}</h2>
-            <ul className="mt-4 space-y-2 text-[0.9375rem]">
-              {(f.quick || f.links || []).map((l: any) => <li key={l.href}><Link href={l.href} className="hover:underline">{l.label}</Link></li>)}
+            <h2 className="font-sans text-xs font-bold uppercase tracking-wider text-white">{f.productsTitle || f.pillarsTitle || 'Shop'}</h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-white/65">
+              <li><Link href="/shop" className="transition-colors hover:text-white">All Products</Link></li>
+              {pillars.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/food-ingredients/${p.slug}`} className="transition-colors hover:text-white">{p.shortName || p.name}</Link>
+                </li>
+              ))}
             </ul>
           </div>
+
           <div>
-            <h2 className="font-sans text-base font-bold">{f.productsTitle || f.pillarsTitle}</h2>
-            <ul className="mt-4 space-y-2 text-[0.9375rem]">
-              {pillars.map((p) => <li key={p.slug}><Link href={`/food-ingredients/${p.slug}`} className="hover:underline">{p.shortName || p.name}</Link></li>)}
+            <h2 className="font-sans text-xs font-bold uppercase tracking-wider text-white">{f.linksTitle || 'Company'}</h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-white/65">
+              {(f.quick || f.links || []).map((l: any) => (
+                <li key={l.href}><Link href={l.href} className="transition-colors hover:text-white">{l.label}</Link></li>
+              ))}
             </ul>
           </div>
+
+          <div>
+            <h2 className="font-sans text-xs font-bold uppercase tracking-wider text-white">Support</h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-white/65">
+              <li><Link href="/account/orders" className="transition-colors hover:text-white">My Orders</Link></li>
+              <li><Link href="/account" className="transition-colors hover:text-white">My Account</Link></li>
+              <li><Link href="/cart" className="transition-colors hover:text-white">Cart</Link></li>
+              <li><Link href="/request-sample" className="transition-colors hover:text-white">Request Sample</Link></li>
+              <li><Link href="/get-quote" className="transition-colors hover:text-white">Get Bulk Quote</Link></li>
+            </ul>
+          </div>
+
           <address className="not-italic">
-            <h2 className="font-sans text-base font-bold">{f.contactTitle}</h2>
-            <ul className="mt-4 space-y-3 text-[0.9375rem]">
-              {wa && <li className="flex gap-2"><Icon name="phone" size={18} /><a href={`https://wa.me/${wa}`}>{s.whatsapp}</a></li>}
-              {s.email && <li className="flex gap-2"><Icon name="mail" size={18} /><a className="break-all" href={`mailto:${s.email}`}>{s.email}</a></li>}
-              {s.address && <li className="flex gap-2"><Icon name="pin" size={18} />{s.address}</li>}
+            <h2 className="font-sans text-xs font-bold uppercase tracking-wider text-white">{f.contactTitle || 'Contact'}</h2>
+            <ul className="mt-4 space-y-3 text-sm text-white/70">
+              {s.address && (
+                <li className="flex items-start gap-2.5">
+                  <Icon name="pin" size={16} className="mt-0.5 text-white/50" />
+                  <span className="leading-relaxed">{s.address}</span>
+                </li>
+              )}
+              {wa && (
+                <li className="flex items-center gap-2.5">
+                  <Icon name="phone" size={16} className="text-white/50" />
+                  <a href={`https://wa.me/${wa}`} className="transition-colors hover:text-white">{s.whatsapp}</a>
+                </li>
+              )}
+              {s.email && (
+                <li className="flex items-center gap-2.5">
+                  <Icon name="mail" size={16} className="text-white/50" />
+                  <a className="break-all transition-colors hover:text-white" href={`mailto:${s.email}`}>{s.email}</a>
+                </li>
+              )}
             </ul>
           </address>
         </div>
-        <div className="border-t border-white/20">
-          <div className="wrap flex flex-wrap justify-between gap-3 py-4 pb-20 text-sm text-white/80 sm:pr-24 sm:pb-4">
-            <p>© {new Date().getFullYear()} {f.copyright}</p>
-            <ul className="flex flex-wrap gap-x-4 gap-y-1">
-              {[['/privacy-policy', f.privacy], ['/terms', f.terms], ['/refund-policy', 'Refunds'], ['/cancellation-policy', 'Cancellation'], ['/shipping-policy', 'Shipping'], ['/disclaimer', 'Disclaimer'], ['/cookie-policy', 'Cookies'], ['/image-credits', 'Image credits']].map(([href, label]) => <li key={href}><Link href={href} className="hover:underline">{label}</Link></li>)}
-            </ul>
+
+        <div className="border-t border-white/10">
+          <div className="wrap flex flex-wrap items-center justify-between gap-4 py-5 pb-20 text-xs text-white/55 sm:pr-24 sm:pb-5">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <p>© {new Date().getFullYear()} {f.copyright}</p>
+              <ul className="flex flex-wrap gap-x-4 gap-y-1">
+                {[['/privacy-policy', f.privacy], ['/terms', f.terms], ['/refund-policy', 'Refund Policy'], ['/cancellation-policy', 'Cancellation'], ['/shipping-policy', 'Shipping'], ['/disclaimer', 'Disclaimer'], ['/cookie-policy', 'Cookies'], ['/image-credits', 'Image credits']].map(([href, label]) => (
+                  <li key={href}><Link href={href} className="transition-colors hover:text-white">{label}</Link></li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-[10px] font-extrabold tracking-tight text-[#1c241c] shadow-sm">
+                <span className="rounded bg-[#098410]/10 px-1.5 py-0.5 text-[#098410]">UPI</span>
+                <span className="rounded bg-[#1a1f71]/10 px-1.5 py-0.5 text-[#1a1f71]">VISA</span>
+                <span className="rounded bg-[#eb001b]/10 px-1.5 py-0.5 text-[#b3140f]">Mastercard</span>
+                <span className="rounded bg-[#0f4c81]/10 px-1.5 py-0.5 text-[#0f4c81]">RuPay</span>
+                <span className="rounded bg-[#f7f8f3] px-1.5 py-0.5 text-[#4d574c] ring-1 ring-[#d9d8cc]">NetBanking</span>
+              </div>
+              <ScrollTopButton />
+            </div>
           </div>
         </div>
       </footer>

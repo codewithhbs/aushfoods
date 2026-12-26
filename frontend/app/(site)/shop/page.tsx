@@ -37,11 +37,15 @@ export default async function Shop({ searchParams }: { searchParams: Promise<Rec
 
   return (
     <>
-      <header className="bg-gradient-to-r from-green-deep to-green text-white">
-        <div className="wrap py-8 lg:py-10">
-          <nav aria-label="Breadcrumb" className="text-sm text-white/80"><Link href="/" className="underline">{site.labels?.home || 'Home'}</Link> / {c.headline}</nav>
-          <h1 className="page-title mt-2">{current ? current.name : c.headline}</h1>
-          <p className="mt-2 max-w-xl text-white/85">{current?.summary || c.intro}</p>
+      <header className="border-b border-teal-soft bg-teal text-white">
+        <div className="wrap py-8 lg:py-11">
+          <nav aria-label="Breadcrumb" className="text-sm text-white/75">
+            <Link href="/" className="hover:text-white hover:underline underline-offset-4">{site.labels?.home || 'Home'}</Link>
+            <span className="mx-2 text-white/40">|</span>
+            <span className="font-semibold text-gold">{c.headline}</span>
+          </nav>
+          <h1 className="page-title mt-2 text-white">{current ? current.name : c.headline}</h1>
+          <p className="mt-2 max-w-xl text-white/80">{current?.summary || c.intro}</p>
         </div>
       </header>
 
