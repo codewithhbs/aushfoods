@@ -80,7 +80,7 @@ export const pages = [
       hero: {
         seconds: '6',
         slides: [
-          { show: 'yes', tab: "Fruit & Veg", tabImage: photos.berries, badge: 'Pure • Natural • Trusted', titleTop: "Nature's", titleAccent: "Fruit Power", text: "Dehydrated and freeze-dried fruit and vegetable ingredients from India.", button: 'Explore Products', href: '/food-ingredients/fruits-vegetables-culinary-bases', features: [{ icon: 'leaf', text: '100% Natural' }, { icon: 'shield', text: 'Global Standards' }, { icon: 'globe', text: 'Worldwide Supply' }], image: photos.blueberries, style: 'cutout', decorations: [photos.strawberry, photos.blackberry, photos.berries] },
+          { show: 'yes', tab: "Fruit & Veg", tabImage: photos.berries, badge: 'Pure • Natural • Trusted', titleTop: "Nature's", titleAccent: "Fruit Power", text: "Dehydrated and freeze-dried fruit and vegetable ingredients from India.", button: 'Explore Products', href: '/food-ingredients/dehydrated-foods-instant-mixes', features: [{ icon: 'leaf', text: '100% Natural' }, { icon: 'shield', text: 'Global Standards' }, { icon: 'globe', text: 'Worldwide Supply' }], image: photos.blueberries, style: 'cutout', decorations: [photos.strawberry, photos.blackberry, photos.berries] },
           { show: 'yes', tab: "Spices", tabImage: photos.turmeric, badge: 'Pure • Natural • Trusted', titleTop: "Pure Indian", titleAccent: "Spices", text: "Whole, ground and extract formats with batch documentation.", button: 'Explore Products', href: '/food-ingredients/spices-botanicals-extracts', features: [{ icon: 'leaf', text: '100% Natural' }, { icon: 'shield', text: 'Global Standards' }, { icon: 'globe', text: 'Worldwide Supply' }], image: photos.turmeric, style: 'photo', decorations: [photos.driedchilli, photos.p2, photos.hero] },
           { show: 'yes', tab: "Herbs & Extracts", tabImage: photos.p4, badge: 'Pure • Natural • Trusted', titleTop: "Botanical", titleAccent: "Extracts", text: "Spices and botanicals, specified to your needs.", button: 'Explore Products', href: '/food-ingredients/spices-botanicals-extracts/botanical-herbal-extracts', features: [{ icon: 'leaf', text: '100% Natural' }, { icon: 'shield', text: 'Global Standards' }, { icon: 'globe', text: 'Worldwide Supply' }], image: photos.p4, style: 'photo', decorations: [photos.nutra, photos.hero] },
           { show: 'yes', tab: "Seeds & Pulses", tabImage: photos.p3, badge: 'Pure • Natural • Trusted', titleTop: "Grains, Nuts", titleAccent: "& Pulses", text: "From Indian farms to global production lines.", button: 'Explore Products', href: '/food-ingredients/proteins-flours-nuts-dairy', features: [{ icon: 'leaf', text: '100% Natural' }, { icon: 'shield', text: 'Global Standards' }, { icon: 'globe', text: 'Worldwide Supply' }], image: photos.p3, style: 'photo', decorations: [photos.who] },
@@ -101,12 +101,11 @@ export const pages = [
       range: {
         eyebrow: 'Our Product Range', title: 'One Platform. Every Natural Ingredient Format.', text: 'From fruits and vegetables to spices, botanicals and more, find everything you need in one place.', cta: 'Explore All Products',
         items: [
-          { title: 'Fruits, Vegetables & Culinary Bases', href: '/food-ingredients/fruits-vegetables-culinary-bases', image: photos.p1 },
-          { title: 'Dehydrated & Freeze-Dried', href: '/food-ingredients/fruits-vegetables-culinary-bases/dehydrated-freeze-dried', image: photos.about },
-          { title: 'Spices, Botanicals & Extracts', href: '/food-ingredients/spices-botanicals-extracts', image: photos.p2 },
-          { title: 'Processed Spices & Seasonings', href: '/food-ingredients/spices-botanicals-extracts/whole-ground-spices-superfoods', image: photos.hero },
-          { title: 'Grains, Pulses, Nuts & Dairy', href: '/food-ingredients/proteins-flours-nuts-dairy', image: photos.p3 },
-          { title: 'Specialty Oils, Sweeteners & Additives', href: '/food-ingredients/specialty-oils-sweeteners-additives', image: photos.p4 },
+          { title: 'Dehydrated Foods & Instant Mixes', href: '/food-ingredients/dehydrated-foods-instant-mixes', image: photos.p1 },
+          { title: 'Culinary Bases & Savory Systems', href: '/food-ingredients/culinary-bases-savory-systems', image: photos.snacks },
+          { title: 'Proteins, Flours & Nuts', href: '/food-ingredients/proteins-flours-nuts-dairy', image: photos.p3 },
+          { title: 'Oils & Functional Additives', href: '/food-ingredients/specialty-oils-sweeteners-additives', image: photos.p4 },
+          { title: 'Spices & Botanicals', href: '/food-ingredients/spices-botanicals-extracts', image: photos.p2 },
         ],
       },
       wellness: { eyebrow: 'Nutrition & Wellness', title: 'Complete Ingredient Solutions, Tailored to Your Industry', text: 'From food and beverages to nutraceuticals, we deliver quality ingredients for a healthier, stronger tomorrow.', cta: 'Explore Our Solutions', image: photos.nutra },
@@ -121,23 +120,25 @@ export const pages = [
       testimonials: { title: 'What our customers say', text: '', items: [{ quote: '', name: '', role: '' }] },
       faqText: 'Quick answers to common queries.',
       keyItems: {
-        'fruits-vegetables-culinary-bases': 'Beetroot Powder, Moringa Powder, Mango Powder, Onion & Garlic Flakes, Freeze-Dried Pineapple Chunks, Aseptic Mango Pulp',
-        'spices-botanicals-extracts': 'Curcumin 95% Extract, Ashwagandha Extract, Salem Turmeric, Tellicherry Black Pepper, Peppermint Oil, Black Pepper Oleoresin',
-        'proteins-flours-nuts-dairy': 'Pea Protein Isolate, Sprouted Ragi & Jowar Flours, Green Banana Flour, Skimmed Milk Powder, Cashews, Chia & Sesame Seeds',
-        'specialty-oils-sweeteners-additives': 'Cold-Pressed Mustard Oil, Moringa & Almond Oil, Kokum Butter, Stevia Reb-A, Organic Jaggery Powder, Guar & Xanthan Gum',
+        'dehydrated-foods-instant-mixes': 'Beetroot Powder, Moringa Powder, Mango Powder, Onion & Garlic Flakes, Kibbled Veggies, Instant Beverage & Meal Premixes',
+        'culinary-bases-savory-systems': 'Gravy Bases, Savory Bouillons & Stocks, Culinary Marinades, Curry Pastes, Aseptic Tomato Paste, Mango & Tamarind Concentrates',
+        'proteins-flours-nuts-dairy': 'Pea Protein Isolate, Sprouted Ragi & Jowar Flours, Green Banana Flour, Starches, Cashews & Nut Pastes/Powders',
+        'specialty-oils-sweeteners-additives': 'Cold-Pressed Mustard, Moringa & Almond Oils, Kokum Butter, Lecithin Emulsifiers, Guar & Xanthan Gum, Natural Antioxidants',
+        'spices-botanicals-extracts': 'Salem Turmeric, Tellicherry Black Pepper, Spice Blends, Black Pepper & Paprika Oleoresins, Curcumin 95% & Ashwagandha Extracts',
       },
       pillarCopy: {
-        'fruits-vegetables-culinary-bases': 'Spray-dried and freeze-dried fruit & vegetable powders, dehydrated flakes, crispy fruit chunks, and aseptic culinary purees.',
-        'spices-botanicals-extracts': 'Steam-sterilized whole and ground spices, high-assay herbal extracts, and pure essential oils & oleoresins.',
-        'proteins-flours-nuts-dairy': 'Clean-label gluten-free flours, high-protein plant isolates, milk/whey powders, and sortex-cleaned nuts & seeds.',
-        'specialty-oils-sweeteners-additives': 'Virgin seed oils, natural cosmetic butters, low-GI plant sweeteners, and functional hydrocolloids for texture and stability.',
+        'dehydrated-foods-instant-mixes': 'Tray-dried/dehydrated fruit and vegetable powders, flakes, kibbled veggies, and dry instant beverage/meal premixes.',
+        'culinary-bases-savory-systems': 'Gravy bases, bouillons, stocks, marinades, curry pastes, and liquid/paste flavor concentrates.',
+        'proteins-flours-nuts-dairy': 'Plant proteins (e.g., pea protein), specialty flours, starches, and nut pastes/powders.',
+        'specialty-oils-sweeteners-additives': 'Cold-pressed oils, fats, emulsifiers, hydrocolloids, and shelf-life enhancers.',
+        'spices-botanicals-extracts': 'Whole and ground spices, spice blends, oleoresins, and herbal/botanical extracts.',
       },
       cta: { title: 'Ready to source your next ingredient batch?', text: "Let's grow together with Aushfoods.", button: 'Contact Us' },
     },
     cta: { headline: 'Ready to source your next ingredient batch?', subtext: 'Configure your technical specs online in under 30 seconds and receive a tailored quote with lab COA details.', button: 'Launch Spec Builder & Get Quote' },
   }),
-  page('food-ingredients', 'Food ingredients overview', 'Food ingredients catalog: 4 pillars, 11 categories', 'Fruit and vegetable powders, spices and extracts, proteins, flours, nuts, dairy, oils, sweeteners and additives.', {
-    headline: 'Food Ingredients', intro: 'Four pillars, eleven categories, each specified to your mesh, moisture and active-compound requirements.',
+  page('food-ingredients', 'Food ingredients overview', 'Food ingredients catalog: 5 pillars, 11 categories', 'Dehydrated foods and instant mixes, culinary bases, proteins, flours, nuts, oils, functional additives, spices and botanicals.', {
+    headline: 'Food Ingredients', intro: 'Five pillars, eleven categories, each specified to your mesh, moisture and active-compound requirements.',
   }),
   page('industries', 'Industries overview', 'Ingredients by industry', 'Ingredient solutions for nutraceuticals, bakery, beverages, personal care, snacks and dairy.', {
     headline: 'Complete Ingredient Solutions, Tailored to Your Industry', intro: 'Built for R&D formulators and global procurement teams.', categoriesTitle: 'Where to start', productsTitle: 'Selected ingredients',

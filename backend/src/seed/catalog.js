@@ -1,39 +1,43 @@
 import photos from './photos.json' with { type: 'json' };
 
 export const pillars = [
-  { slug: 'fruits-vegetables-culinary-bases', name: 'Fruits, Vegetables & Culinary Bases', shortName: 'Fruits & Veg Powders', image: photos.p1,
-    summary: 'Spray-dried and freeze-dried fruit & vegetable powders, dehydrated flakes, crispy fruit chunks, and aseptic culinary purees.' },
-  { slug: 'spices-botanicals-extracts', name: 'Spices, Botanicals & Extracts', shortName: 'Spices & Extracts', image: photos.p2,
-    summary: 'Steam-sterilized whole and ground spices, high-assay herbal extracts, and pure essential oils & oleoresins.' },
-  { slug: 'proteins-flours-nuts-dairy', name: 'Proteins, Flours, Nuts & Dairy', shortName: 'Proteins, Flours & Dairy', image: photos.p3,
-    summary: 'Clean-label gluten-free flours, high-protein plant isolates, milk/whey powders, and sortex-cleaned nuts & seeds.' },
-  { slug: 'specialty-oils-sweeteners-additives', name: 'Specialty Oils, Sweeteners & Additives', shortName: 'Oils, Sweeteners & Additives', image: photos.p4,
-    summary: 'Virgin seed oils, natural cosmetic butters, low-GI plant sweeteners, and functional hydrocolloids for texture and stability.' },
+  { slug: 'dehydrated-foods-instant-mixes', name: 'Dehydrated Foods & Instant Mixes', shortName: 'Dehydrated & Instant Mixes', image: photos.p1,
+    summary: 'Tray-dried/dehydrated fruit and vegetable powders, flakes, kibbled veggies, and dry instant beverage/meal premixes.' },
+  { slug: 'culinary-bases-savory-systems', name: 'Culinary Bases & Savory Systems', shortName: 'Culinary Bases & Savory', image: photos.snacks,
+    summary: 'Gravy bases, bouillons, stocks, marinades, curry pastes, and liquid/paste flavor concentrates.' },
+  { slug: 'proteins-flours-nuts-dairy', name: 'Proteins, Flours & Nuts', shortName: 'Proteins, Flours & Nuts', image: photos.p3,
+    summary: 'Plant proteins (e.g., pea protein), specialty flours, starches, and nut pastes/powders.' },
+  { slug: 'specialty-oils-sweeteners-additives', name: 'Oils & Functional Additives', shortName: 'Oils & Functional Additives', image: photos.p4,
+    summary: 'Cold-pressed oils, fats, emulsifiers, hydrocolloids, and shelf-life enhancers.' },
+  { slug: 'spices-botanicals-extracts', name: 'Spices & Botanicals', shortName: 'Spices & Botanicals', image: photos.p2,
+    summary: 'Whole and ground spices, spice blends, oleoresins, and herbal/botanical extracts.' },
 ];
 
-/** [pillar index, slug, name, products] covering all 11 categories and 112 core B2B products. */
+/** [pillar index, slug, name, products] covering all 11 categories and core B2B products. */
 export const categories = [
-  [0, 'dehydrated-freeze-dried', 'Dehydrated & Freeze-Dried Fruits, Veg, Powders & Flakes', [
+  [0, 'dehydrated-freeze-dried', 'Dehydrated & Freeze-Dried Fruits, Veg, Powders, Flakes & Instant Mixes', [
     'Beetroot Powder', 'Moringa Leaf Powder', 'Amla (Indian Gooseberry) Powder', 'Alphonso / Totapuri Mango Powder',
     'Banana Powder (Green / Ripe)', 'Spinach & Kale Leaf Powder', 'Tomato Powder', 'Red & White Onion Flakes / Powder',
     'Garlic Flakes / Granules / Powder', 'Pineapple Chunks & Dices', 'Freeze-Dried Strawberry & Berry Slices', 'Papaya & Alphonso Mango Dices',
+    'Instant Beverage Premixes (Fruit & Masala)', 'Instant Meal & Soup Premixes', 'Kibbled Vegetables & Dehydrated Mixes',
   ]],
-  [0, 'culinary-pastes-purees-concentrates', 'Culinary Pastes, Purees & Fruit Concentrates', [
+  [1, 'culinary-pastes-purees-concentrates', 'Culinary Bases, Pastes, Purees & Savory Concentrates', [
     'Alphonso & Totapuri Mango Pulp / Puree', 'Totapuri Mango Concentrate', 'Guava Puree (White & Pink)',
     'Aseptic Tomato Paste (Hot & Cold Break)', 'Tamarind Concentrate & Seedless Paste', 'Ginger & Garlic Culinary Pastes',
     'Red Papaya & Banana Puree', 'Pomegranate Juice Concentrate', 'Coconut Milk & Cream (Aseptic / Canned)', 'Tamarind & Green Chili Culinary Purees',
+    'Dehydrated & Liquid Gravy Bases', 'Savory Bouillons, Stocks & Seasoning Bases', 'Culinary Marinades & Curry Pastes',
   ]],
-  [1, 'whole-ground-spices-superfoods', 'Whole & Ground Spices / Superfoods', [
+  [4, 'whole-ground-spices-superfoods', 'Whole & Ground Spices / Superfoods', [
     'Turmeric Fingers & Ground Powder', 'Tellicherry & Malabar Black Pepper', 'Cumin Seeds (Jeera) & Powder',
     'Green Cardamom Pods & Seed Powder', 'Kashmiri & Byadagi Red Chili Powder', 'Dry Ginger Slices & Powder',
     'Ceylon & Cassia Cinnamon', 'Psyllium Husk (Isabgol) & Powder', 'Fox Nuts (Makhana / Phool Makhana)', 'Chia, Flax & Hulled Sesame Seeds',
   ]],
-  [1, 'botanical-herbal-extracts', 'Standardized Botanical & Herbal Extracts', [
+  [4, 'botanical-herbal-extracts', 'Standardized Botanical & Herbal Extracts', [
     'Curcumin (Turmeric) Extract', 'Ashwagandha Root Extract', 'Boswellia Serrata (Shallaki) Extract', 'Green Tea Leaf Extract',
     'Bacopa Monnieri (Brahmi) Extract', 'Gymnema Sylvestre (Gudmar) Extract', 'Tulsi (Holy Basil) Extract',
     'Licorice (Mulethi) Root Extract', 'Centella Asiatica (Gotu Kola) Extract', 'Pure Himalayan Shilajit Resin / Powder',
   ]],
-  [1, 'essential-oils-spice-oleoresins', 'Essential Oils & Spice Oleoresins', [
+  [4, 'essential-oils-spice-oleoresins', 'Essential Oils & Spice Oleoresins', [
     'Peppermint Oil (Mentha piperita)', 'Lemongrass Essential Oil', 'Tea Tree Essential Oil', 'Eucalyptus Globulus Oil',
     'Rosemary Essential Oil', 'Lavender Essential Oil', 'Sweet Orange & Lemon Cold-Pressed Oil',
     'Sandalwood Oil (East Indian)', 'Black Pepper Oleoresin', 'Capsicum / Paprika Oleoresin',
@@ -87,6 +91,9 @@ export const productSpecs = {
   'Pineapple Chunks & Dices': { form: 'Freeze-Dried / Air-Dried', mesh: '8x8 mm or 10–12 mm', purity: 'Unsweetened / SO2-Free', moisture: '< 5% (FD)', certifications: ['APEDA', 'FSSAI', 'COA'] },
   'Freeze-Dried Strawberry & Berry Slices': { form: 'Freeze-Dried (FD)', mesh: 'Whole / 4–6 mm Slices', moisture: '< 4%', keySpec: 'Crispy Texture', certifications: ['APEDA', 'FSSAI', 'COA'] },
   'Papaya & Alphonso Mango Dices': { form: 'Air-Dried / Osmotic', mesh: '10x10 mm Dices', purity: 'SO2-Free | Uncoated / Rice Flour', moisture: '12–16%', certifications: ['APEDA', 'FSSAI', 'COA'] },
+  'Instant Beverage Premixes (Fruit & Masala)': { form: 'Spray-Dried / Dry Blended', mesh: '60–80 Mesh', purity: '100% Soluble / Custom Formulated', moisture: '< 4%', keySpec: 'Instant Cold/Hot Dispersion | Custom Brix & Flavor', certifications: ['APEDA', 'FSSAI', 'ISO 22000', 'COA'] },
+  'Instant Meal & Soup Premixes': { form: 'Tray-Dried / Dry Blended', mesh: 'Custom Granulation', purity: 'Clean-Label / Preservative-Free', moisture: '< 5%', keySpec: 'Quick Rehydration (2–5 min) | HoReCa & Retail Ready', certifications: ['APEDA', 'FSSAI', 'ISO 22000', 'COA'] },
+  'Kibbled Vegetables & Dehydrated Mixes': { form: 'Tray-Dried / Air-Dried', mesh: '3–10 mm Kibbled Cuts', purity: '100% Pure / Sortex Cleaned', moisture: '< 6%', keySpec: 'Uniform Cut Size | Low Microbial Load', certifications: ['APEDA', 'FSSAI', 'COA'] },
 
   // Category 2: Botanical & Herbal Extracts
   'Curcumin (Turmeric) Extract': { form: 'Hydro-Alcoholic / Ethyl Acetate', keySpec: 'Curcuminoids ≥ 95% by HPLC | Bulk Density 0.45–0.60 g/ml', certifications: ['APEDA / CHEMEXCIL', 'HPLC / HPTLC COA', 'Heavy Metals (USP/EU)', 'MSDS'] },
@@ -207,6 +214,9 @@ export const productSpecs = {
   'Pomegranate Juice Concentrate': { form: 'Clarified & Evaporated', keySpec: 'Brix 65° | Acidity 3.5%–5.5% | Deep Ruby Color | 250 kg Aseptic Drum', certifications: ['APEDA', 'COA'] },
   'Coconut Milk & Cream (Aseptic / Canned)': { form: 'Extracted & UHT', keySpec: 'Fat 17%–19% (Milk) / 22%–24% (Cream) | Stabilizer-Free Option', certifications: ['APEDA', 'COA', 'Sterility Cert'] },
   'Tamarind & Green Chili Culinary Purees': { form: 'Pasteurized', keySpec: 'pH < 4.0 | Custom Scoville Heat Units | Industrial Sauce Base', certifications: ['APEDA', 'COA'] },
+  'Dehydrated & Liquid Gravy Bases': { form: 'Paste / Spray-Dried Powder', keySpec: 'Makhani, Kadai, Brown Onion & Custom QSR Gravy Bases | Clean Label', certifications: ['APEDA', 'FSSAI', 'ISO 22000', 'COA'] },
+  'Savory Bouillons, Stocks & Seasoning Bases': { form: 'Powder / Paste', keySpec: 'Vegetable, Herb & Umami Stock Concentrates | Low-Sodium Option', certifications: ['APEDA', 'FSSAI', 'ISO 22000', 'COA'] },
+  'Culinary Marinades & Curry Pastes': { form: 'Retort / Pasteurized Paste', keySpec: 'pH < 4.2 | Oil/Water Emulsion | HoReCa & Foodservice Bulk Packs', certifications: ['APEDA', 'FSSAI', 'COA'] },
 };
 
 export const industries = [
