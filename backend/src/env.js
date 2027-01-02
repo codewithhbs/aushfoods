@@ -33,7 +33,7 @@ export const env = {
     endpoint: e.R2_ENDPOINT || (e.R2_ACCOUNT_ID ? `https://${e.R2_ACCOUNT_ID}.r2.cloudflarestorage.com` : ''),
     accessKeyId: e.R2_ACCESS_KEY_ID || '',
     secretAccessKey: e.R2_SECRET_ACCESS_KEY || '',
-    bucket: e.R2_PUBLIC_BUCKET || '',
+    bucket: e.R2_BUCKET || e.R2_PUBLIC_BUCKET || '',
     publicUrl: (e.R2_PUBLIC_URL || '').replace(/\/$/, ''),
   },
   smtp: {

@@ -9,6 +9,7 @@ export function LoginForm({ t, next, register }: { t: any; next: string; registe
   const router = useRouter();
   const [phone, setPhone] = useState('');
   const [sentTo, setSentTo] = useState('');
+  const [devCode, setDevCode] = useState('');
   const [code, setCode] = useState('');
   const [wait, setWait] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -29,8 +30,9 @@ export function LoginForm({ t, next, register }: { t: any; next: string; registe
 
   const request = () =>
     run(async () => {
-      const r = await send<{ phone: string }>('/auth/otp', 'POST', { phone });
+      const r = await send<{ phone: string; devCode?: string }>('/auth/otp', 'POST', { phone });
       setSentTo(r.phone);
+      setDevCode(r.devCode || '');
       setWait(60);
     });
 
@@ -64,11 +66,20 @@ export function LoginForm({ t, next, register }: { t: any; next: string; registe
           <input inputMode="numeric" autoComplete="one-time-code" pattern="\d{6}" maxLength={6} required autoFocus value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} className="field mt-1 tracking-[0.4em]" />
         </label>
       )}
+      {sentTo && devCode && (
+        <div className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          <span className="font-semibold">Development OTP:</span>{' '}
+          <button type="button" className="font-mono font-bold tracking-widest underline cursor-pointer" onClick={() => setCode(devCode)}>
+            {devCode}
+          </button>
+          <span className="ml-2 text-xs text-amber-700">(click to fill)</span>
+        </div>
+      )}
       {error && <p role="alert" className="text-sm font-semibold text-chili">{error}</p>}
       <button className="btn btn-solid w-full rounded-full!" disabled={busy}>{sentTo ? t.verify : t.send}</button>
       {sentTo && (
         <div className="flex justify-between text-sm">
-          <button type="button" className="link cursor-pointer" onClick={() => { setSentTo(''); setCode(''); setError(''); }}>{t.change}</button>
+          <button type="button" className="link cursor-pointer" onClick={() => { setSentTo(''); setDevCode(''); setCode(''); setError(''); }}>{t.change}</button>
           <button type="button" className="link cursor-pointer disabled:opacity-50" disabled={wait > 0 || busy} onClick={request}>{t.resend}{wait > 0 && ` (${wait})`}</button>
         </div>
       )}

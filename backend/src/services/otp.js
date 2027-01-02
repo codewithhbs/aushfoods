@@ -80,6 +80,7 @@ export async function sendOtp(phone) {
     throw err;
   }
   await deliver(phone, code);
+  return env.isProd ? undefined : code;
 }
 
 export async function verifyOtp(phone, code) {

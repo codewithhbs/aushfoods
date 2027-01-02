@@ -36,8 +36,8 @@ const limit = (max) =>
 
 authRouter.post('/otp', limit(env.isProd ? 8 : 100), async (req, res) => {
   const body = z.object({ phone, turnstileToken: z.string().max(4000).default('') }).parse(req.body);
-  await sendOtp(body.phone);
-  res.json({ ok: true, phone: body.phone });
+  const devCode = await sendOtp(body.phone);
+  res.json({ ok: true, phone: body.phone, ...(devCode ? { devCode } : {}) });
 });
 
 authRouter.post('/verify', limit(env.isProd ? 20 : 100), async (req, res) => {
